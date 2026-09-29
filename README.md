@@ -23,7 +23,7 @@ seconds to wake up.
 **Status:** deployed and verified end to end — dataset upload, profiling,
 natural-language analysis, follow-up questions, and grounded answers have
 all been exercised against the live app running on Groq
-(`openai/gpt-oss-120b`). 342 automated tests, 0 known failures.
+(`openai/gpt-oss-120b`). 408 automated tests, 0 known failures.
 
 ## The problem this solves
 
@@ -41,8 +41,8 @@ answer that doesn't trace back to a verified result.
 - CSV/XLSX upload with an immediate structured profile (row/column counts,
   dtypes, missing values, duplicates, detected date columns)
 - Natural-language questions, answered through structured LLM tool calling
-  — the model requests one of seven deterministic pandas operations, never
-  writes or runs code itself
+  — the model requests one of seven deterministic pandas operations (or a
+  chart), never writes or runs code itself
 - Multi-step agent reasoning with a hard cap (max 5 tool calls per
   question), so a confused model can't loop forever
 - Conversation / follow-up questions ("...and which one is highest?")
@@ -51,10 +51,11 @@ answer that doesn't trace back to a verified result.
   genuinely ambiguous
 - Evidence tracking and grounding validation on every answer, flagging any
   number that doesn't appear in the computed evidence
-- Charts and visualizations (bar, line, histogram, scatter, box,
-  correlation heatmap) available as a library
-- Gemini and Groq provider support behind one interface — switching is one
-  environment variable
+- Charts on request: ask to *plot*, *chart* or *visualise* something and the
+  agent draws a bar, line, histogram, scatter, box or correlation heatmap —
+  the numbers behind the chart come from pandas, like every other answer
+- AI Pipe, Gemini and Groq provider support behind one interface — switching
+  is one environment variable, and AI Pipe gives access to many models
 - A safe, explicit tool registry: the model can only select from a fixed
   list, and no arbitrary Python execution is possible anywhere in the path
 - FastAPI backend, Streamlit frontend, both containerized with Docker and
@@ -111,7 +112,7 @@ environment variable.
 | Loading | `analyst.loader` | CSV/XLSX in, validated DataFrame out |
 | Profiling | `analyst.profiling` | schema, gaps, duplicates, date detection |
 | Analysis | `analyst.analysis` | seven deterministic pandas operations |
-| Charts | `analyst.charts` | six Matplotlib figures (library only, not yet an agent tool) |
+| Charts | `analyst.charts` | six Matplotlib figures, plus the `create_chart` agent tool |
 | Tools | `analyst.tools` | the registry and the safe dispatcher |
 | Agent | `analyst.agent` | the bounded multi-step tool loop |
 | Grounding | `analyst.grounding` | checks the final answer's numbers against evidence |
@@ -127,7 +128,7 @@ environment variable.
 | Language | Python 3.12 |
 | Data | pandas, numpy |
 | Charts | Matplotlib |
-| LLM providers | Google Gemini (`google-genai` SDK), Groq (`groq` SDK) |
+| LLM providers | AI Pipe (OpenAI-compatible, via `httpx`), Google Gemini (`google-genai` SDK), Groq (`groq` SDK) |
 | API | FastAPI + Uvicorn |
 | UI | Streamlit |
 | Validation | Pydantic |
@@ -151,7 +152,7 @@ src/analyst/
 
 app.py            # Streamlit UI
 api_client.py     # the UI's only path to the backend (plain HTTP)
-tests/            # 342 tests, one file per module above
+tests/            # 408 tests, one file per module above
 Dockerfile.api, Dockerfile.ui, docker-compose.yml, render.yaml
 ```
 
@@ -184,11 +185,25 @@ Dockerfile.api, Dockerfile.ui, docker-compose.yml, render.yaml
 the exact arguments each one accepts. All seven are deterministic pandas
 operations; the model can only select from this fixed list.
 
+`create_chart` is the eighth tool. When a question asks to plot, chart or
+visualise, the agent calls it with a chart type (`bar`, `line`, `histogram`,
+`scatter`, `box`, `correlation_heatmap`) and the columns to draw. The tool
+computes the numbers behind the chart with pandas and returns them as
+evidence; the API then renders the PNG with the existing Matplotlib builders
+and the UI shows it under the answer.
+
 ## LLM provider configuration
 
-Both Gemini and Groq are supported behind one `LLMClient` interface.
-`create_client()` picks a provider: `LLM_PROVIDER` if set, otherwise
-whichever API key is present (Gemini wins if both are).
+AI Pipe, Gemini and Groq are supported behind one `LLMClient` interface.
+`create_client()` picks a provider: `LLM_PROVIDER` if set, otherwise the
+first one with a key, in the order **AI Pipe → Gemini → Groq**.
+
+- **AI Pipe** (`aipipe`) — an OpenAI-compatible proxy
+  (`https://aipipe.org/openrouter/v1`) that reaches many models with one
+  token. Pick the model with `AIPIPE_MODEL_NAME`, e.g. `openai/gpt-4.1-mini`
+  (default), `openai/gpt-4.1-nano`, `google/gemini-2.0-flash-001`. Note that
+  AI Pipe tokens carry a spending budget ($0.10/week by default, per AI
+  Pipe's own docs), so cheaper models go further.
 
 - **Currently deployed:** Groq, model `openai/gpt-oss-120b` — this is what
   `/api/health` on the live deployment reports, and what the live demo runs
@@ -319,6 +334,8 @@ next request.
 | `LLM_PROVIDER` | no | `gemini` or `groq`; otherwise whichever key is set |
 | `MODEL_NAME` | no | Gemini model, default `gemini-2.5-flash` |
 | `GROQ_MODEL_NAME` | no | Groq model, default `llama-3.3-70b-versatile` |
+| `AIPIPE_TOKEN` | for AI Pipe | AI Pipe token (from `https://aipipe.org/login`) |
+| `AIPIPE_MODEL_NAME` | no | Model routed via AI Pipe, default `openai/gpt-4.1-mini` |
 | `CORS_ORIGINS` | no | comma-separated origins allowed to call the API |
 | `ANALYST_API_URL` | no | where the UI looks for the backend |
 | `PORT` | no | overrides the container's listen port (set by most deploy platforms) |
@@ -454,9 +471,9 @@ session.ask("Which one is highest?")     # read against the previous turn
 pytest          # the whole suite; warnings are treated as errors
 ```
 
-**342 tests, all passing**, covering every module: dataset loading and
-validation, profiling, the seven analysis operations, all six charts, both
-providers (against stubbed SDKs — no network or API key needed), the tool
+**408 tests, all passing**, covering every module: dataset loading and
+validation, profiling, the seven analysis operations, all six charts and the
+`create_chart` tool, all three providers (against stubbed SDKs — no network or API key needed), the tool
 registry and dispatcher, the agent loop, conversation/follow-up behavior,
 grounding, and the full HTTP API (using FastAPI's `TestClient` with a fake
 LLM client, so the suite never makes a live provider call). Edge cases with
@@ -516,8 +533,12 @@ follow-up questions, and conversation reset.
 - No authentication, rate limiting or multi-user isolation. Local/demo use.
 - Uploads are held in memory while parsed, hence the 10 MB cap.
 - The agent runs at most 5 tools per question, then reports `incomplete`.
-- Charts exist as a library (`analyst.charts`) but are not agent tools; the UI
-  draws a bar chart only when a result is one label column plus one measure.
+- Charts are drawn only when a question asks for one; there is no automatic
+  "best chart" recommendation beyond the UI's simple bar chart for results
+  shaped like one label column plus one measure.
+- Free provider tiers limit requests and tokens per minute. One question costs
+  about three model calls, so several questions in quick succession can hit a
+  429; the API reports it as a clear "rate-limited, try again shortly".
 - Grounding flags figures missing from the evidence but does not block them.
 - Conversation history keeps the last 3 turns; older turns lose their rows.
 - Docker images reuse one dependency list for both services (see

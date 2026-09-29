@@ -15,10 +15,15 @@ from analyst.errors import LLMConfigurationError
 
 GEMINI = "gemini"
 GROQ = "groq"
-PROVIDERS = (GEMINI, GROQ)
+AIPIPE = "aipipe"
+PROVIDERS = (GEMINI, GROQ, AIPIPE)
+
+# When LLM_PROVIDER is unset, the first provider here with a key is used.
+PROVIDER_PRIORITY = (AIPIPE, GEMINI, GROQ)
 
 DEFAULT_MODEL = "gemini-2.5-flash"
 DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_AIPIPE_MODEL = "openai/gpt-4.1-mini"
 
 # Optional: names the provider to use when both keys are present.
 PROVIDER_VARIABLE = "LLM_PROVIDER"
@@ -54,6 +59,9 @@ PROVIDER_SETTINGS: dict[str, ProviderSettings] = {
     GEMINI: ProviderSettings(GEMINI, "GOOGLE_API_KEY", "MODEL_NAME", DEFAULT_MODEL),
     GROQ: ProviderSettings(
         GROQ, "GROQ_API_KEY", "GROQ_MODEL_NAME", DEFAULT_GROQ_MODEL
+    ),
+    AIPIPE: ProviderSettings(
+        AIPIPE, "AIPIPE_TOKEN", "AIPIPE_MODEL_NAME", DEFAULT_AIPIPE_MODEL
     ),
 }
 
@@ -103,8 +111,8 @@ def load_config(
 def resolve_provider(env: Mapping[str, str] | None = None) -> str:
     """Decide which provider to use.
 
-    LLM_PROVIDER wins when it is set. Otherwise the provider is whichever one
-    has a key, and Gemini wins when both do.
+    LLM_PROVIDER wins when it is set. Otherwise the provider is the first in
+    PROVIDER_PRIORITY that has a key: AI Pipe, then Gemini, then Groq.
     """
     env = _environment(env)
 
@@ -113,20 +121,17 @@ def resolve_provider(env: Mapping[str, str] | None = None) -> str:
         get_provider_settings(named)
         return named
 
-    available = [
-        name
-        for name, settings in PROVIDER_SETTINGS.items()
-        if (env.get(settings.key_variable) or "").strip()
-    ]
-    if not available:
-        variables = ", ".join(
-            settings.key_variable for settings in PROVIDER_SETTINGS.values()
-        )
-        raise LLMConfigurationError(
-            f"No API key found. Set one of: {variables}. "
-            "Copy .env.example to .env and add a key."
-        )
-    return GEMINI if GEMINI in available else available[0]
+    for name in PROVIDER_PRIORITY:
+        if (env.get(PROVIDER_SETTINGS[name].key_variable) or "").strip():
+            return name
+
+    variables = ", ".join(
+        PROVIDER_SETTINGS[name].key_variable for name in PROVIDER_PRIORITY
+    )
+    raise LLMConfigurationError(
+        f"No API key found. Set one of: {variables}. "
+        "Copy .env.example to .env and add a key."
+    )
 
 
 def create_client(
@@ -136,7 +141,12 @@ def create_client(
     chosen = provider or resolve_provider(env)
     config = load_config(env, provider=chosen)
 
-    # Imported here so neither provider SDK is needed to use the other.
+    # Imported here so no provider's SDK is needed to use another.
+    if chosen == AIPIPE:
+        from analyst.aipipe import AIPipeClient
+
+        return AIPipeClient(config)
+
     if chosen == GEMINI:
         from analyst.gemini import GeminiClient
 

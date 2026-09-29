@@ -8,6 +8,8 @@ asks questions over HTTP; the backend does the rest.
 
 from __future__ import annotations
 
+import base64
+import binascii
 from typing import Any
 
 import pandas as pd
@@ -201,13 +203,29 @@ def _render_answer(answer: dict[str, Any]) -> None:
         st.warning(f"{icon} {label}")
     st.write(answer.get("answer", ""))
 
+    image = _chart_image(answer)
+    if image is not None:
+        st.image(image, caption=(answer.get("chart") or {}).get("title"))
+
     rows = (answer.get("result") or {}).get("rows") or []
     if rows:
         frame = pd.DataFrame(rows)
         st.dataframe(frame, use_container_width=True, hide_index=True)
-        _maybe_chart(frame)
+        if image is None:
+            _maybe_chart(frame)
 
     _render_details(answer)
+
+
+def _chart_image(answer: dict[str, Any]) -> bytes | None:
+    """The PNG the backend drew for this answer, if it drew one."""
+    encoded = (answer.get("chart") or {}).get("image_base64")
+    if not encoded:
+        return None
+    try:
+        return base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError):
+        return None
 
 
 def _maybe_chart(frame: pd.DataFrame) -> None:

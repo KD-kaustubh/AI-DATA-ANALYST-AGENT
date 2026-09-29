@@ -308,3 +308,34 @@ def test_the_caption_is_not_hardcoded_in_source():
     # No literal provider or model value is ever displayed directly.
     for literal in ("openai/gpt-oss-120b", "gemini-2.5-flash", '"Groq"', '"Gemini"'):
         assert literal not in source
+
+
+# --------------------------------------------------------------------------
+# charts drawn by the backend
+# --------------------------------------------------------------------------
+
+
+def test_a_chart_image_is_decoded_from_the_answer():
+    import base64
+
+    import app
+
+    png = b"\x89PNG\r\n\x1a\nfake-image-bytes"
+    answer = {"chart": {"type": "bar", "image_base64": base64.b64encode(png).decode()}}
+
+    assert app._chart_image(answer) == png
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        {},
+        {"chart": None},
+        {"chart": {"type": "bar"}},
+        {"chart": {"type": "bar", "image_base64": "not base64 !!"}},
+    ],
+)
+def test_no_chart_image_when_there_is_none_or_it_is_broken(answer):
+    import app
+
+    assert app._chart_image(answer) is None

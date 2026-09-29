@@ -28,6 +28,7 @@ from analyst.analysis import (
     sort_rows,
     value_counts,
 )
+from analyst.charts import CHART_TYPES, create_chart
 from analyst.errors import InvalidToolArgumentsError, LLMResponseError, UnknownToolError
 
 CALL_TOOL = "call_tool"
@@ -114,6 +115,12 @@ class ToolRequest:
         payload = _parse_json_object(text)
 
         action = payload.get("action")
+        if action in TOOLS and payload.get("tool") in (None, action):
+            # Some models put the tool's name in "action" instead of
+            # "call_tool". The intent is unambiguous, and the name is still
+            # checked against the registry, so read it as a tool call.
+            payload = {**payload, "tool": action}
+            action = CALL_TOOL
         if action not in ACTIONS:
             raise LLMResponseError(
                 f"Expected action to be one of {', '.join(ACTIONS)}, got {action!r}."
@@ -293,6 +300,74 @@ TOOLS: dict[str, ToolSpec] = {
                 ),
             ),
             function=group_by_period,
+        ),
+        ToolSpec(
+            name="create_chart",
+            purpose=(
+                "Draw a chart when the user asks to plot, chart, graph or "
+                "visualise data. Returns the numbers behind the chart; the "
+                "image itself is shown to the user automatically."
+            ),
+            arguments=(
+                ToolArgument(
+                    name="chart_type",
+                    types=("string",),
+                    description=(
+                        "bar or line: y per x category (or over time); "
+                        "histogram: distribution of one numeric column x; "
+                        "scatter: numeric y against numeric x; "
+                        "box: spread of numeric columns; "
+                        "correlation_heatmap: correlations between numeric columns."
+                    ),
+                    required=True,
+                    allowed_values=CHART_TYPES,
+                ),
+                ToolArgument(
+                    name="x",
+                    types=("string",),
+                    description=(
+                        "Column on the x axis (bar, line, scatter), or the "
+                        "column to plot (histogram)."
+                    ),
+                ),
+                ToolArgument(
+                    name="y",
+                    types=("string",),
+                    description=(
+                        "Numeric column on the y axis (bar, line, scatter). "
+                        "Omit it with aggregation 'count' to count rows per x value."
+                    ),
+                ),
+                ToolArgument(
+                    name="aggregation",
+                    types=("string",),
+                    description=(
+                        "For bar/line: aggregate y per x value, e.g. mean salary "
+                        "per department. Use 'count' without y to count rows."
+                    ),
+                    allowed_values=AGGREGATIONS,
+                ),
+                ToolArgument(
+                    name="period",
+                    types=("string",),
+                    description=(
+                        "For bar/line over time: x is a date column, bucketed by "
+                        "year or month. Needs aggregation when y is given."
+                    ),
+                    allowed_values=PERIODS,
+                ),
+                ToolArgument(
+                    name="columns",
+                    types=("array",),
+                    description="Numeric columns for box or correlation_heatmap.",
+                ),
+                ToolArgument(
+                    name="bins",
+                    types=("integer",),
+                    description="Number of bars in a histogram (default 10).",
+                ),
+            ),
+            function=create_chart,
         ),
     )
 }

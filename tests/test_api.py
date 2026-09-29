@@ -587,3 +587,84 @@ def test_cors_does_not_allow_every_origin(client):
     response = client.get("/api/health", headers={"Origin": "http://evil.example"})
 
     assert response.headers.get("access-control-allow-origin") != "*"
+
+
+# --------------------------------------------------------------------------
+# charts
+# --------------------------------------------------------------------------
+
+CHART_CALL = tool_call(
+    "create_chart", chart_type="bar", x="region", y="revenue", aggregation="sum"
+)
+
+
+def open_session(api) -> str:
+    dataset_id = uploaded_id(api)
+    return api.post("/api/sessions", json={"dataset_id": dataset_id}).json()["session_id"]
+
+
+def test_a_visualisation_request_returns_a_rendered_chart():
+    import base64
+
+    api, _ = build(CHART_CALL, done(), "North has the highest total revenue, 210.")
+    session_id = open_session(api)
+
+    response = api.post(
+        f"/api/sessions/{session_id}/questions",
+        json={"question": "Visualise revenue by region"},
+    )
+
+    body = response.json()
+    assert response.status_code == 200
+    assert body["tools_used"] == ["create_chart"]
+    assert body["chart"]["type"] == "bar"
+    assert body["chart"]["title"] == "revenue_sum by region"
+    assert base64.b64decode(body["chart"]["image_base64"]).startswith(PNG_MAGIC)
+    # The numbers behind the chart are still returned, and the answer is
+    # grounded in them.
+    assert {row["region"] for row in body["result"]["rows"]} == {"North", "South"}
+    assert body["grounding"]["is_grounded"] is True
+
+
+def test_one_off_analysis_can_return_a_chart_too():
+    api, _ = build(CHART_CALL, done(), "North leads.")
+    dataset_id = uploaded_id(api)
+
+    body = api.post(
+        "/api/analyze",
+        json={"dataset_id": dataset_id, "question": "Plot revenue by region"},
+    ).json()
+
+    assert body["chart"]["type"] == "bar"
+
+
+def test_a_plain_answer_carries_no_chart(client):
+    session_id = open_session(client)
+
+    body = client.post(
+        f"/api/sessions/{session_id}/questions", json={"question": "Totals?"}
+    ).json()
+
+    assert body["chart"] is None
+
+
+def test_a_chart_that_fails_to_render_does_not_fail_the_answer(monkeypatch):
+    from analyst.errors import InvalidOperationError
+
+    def broken(frame, spec):
+        raise InvalidOperationError("cannot draw this")
+
+    monkeypatch.setattr("analyst.api.main.render_chart", broken)
+    api, _ = build(CHART_CALL, done(), "North leads.")
+    session_id = open_session(api)
+
+    response = api.post(
+        f"/api/sessions/{session_id}/questions", json={"question": "Chart it"}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["chart"] is None
+    assert response.json()["answer"] == "North leads."
+
+
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"

@@ -20,8 +20,13 @@ services:
     envVars:
       # Set these in the Render dashboard after import — never in this
       # file. Only one provider is required; set its key and leave the
-      # other blank.
+      # others blank. With several keys set, AI Pipe is preferred unless
+      # LLM_PROVIDER says otherwise.
       - key: LLM_PROVIDER
+        sync: false
+      - key: AIPIPE_TOKEN
+        sync: false
+      - key: AIPIPE_MODEL_NAME
         sync: false
       - key: GOOGLE_API_KEY
         sync: false

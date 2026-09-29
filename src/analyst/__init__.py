@@ -20,13 +20,17 @@ from analyst.agent import (
     EvidenceStep,
     answer_question,
 )
+from analyst.aipipe import AIPipeClient
 from analyst.charts import (
+    CHART_TYPES,
     bar_chart,
     box_plot,
     correlation_heatmap,
+    create_chart,
     figure_to_png_bytes,
     histogram,
     line_chart,
+    render_chart,
     scatter_plot,
 )
 from analyst.context import ColumnSummary, DatasetContext, build_context
@@ -52,8 +56,10 @@ from analyst.gemini import GeminiClient
 from analyst.grounding import GroundingReport, check_grounding
 from analyst.groq import GroqClient
 from analyst.llm import (
+    DEFAULT_AIPIPE_MODEL,
     DEFAULT_GROQ_MODEL,
     DEFAULT_MODEL,
+    PROVIDER_PRIORITY,
     PROVIDERS,
     LLMClient,
     LLMConfig,
@@ -90,6 +96,12 @@ __version__ = "0.1.0"
 __all__ = [
     "ACTIONS",
     "AGGREGATIONS",
+    "AIPipeClient",
+    "CHART_TYPES",
+    "DEFAULT_AIPIPE_MODEL",
+    "PROVIDER_PRIORITY",
+    "create_chart",
+    "render_chart",
     "AnalysisError",
     "AnalysisResult",
     "Answer",

@@ -28,6 +28,7 @@ EXPECTED_TOOLS = [
     "value_counts",
     "correlation",
     "group_by_period",
+    "create_chart",
 ]
 
 
@@ -40,7 +41,7 @@ def call(tool: str, **arguments) -> ToolRequest:
 # --------------------------------------------------------------------------
 
 
-def test_every_phase_two_operation_is_exposed():
+def test_every_analysis_operation_and_the_chart_tool_are_exposed():
     assert tool_names() == EXPECTED_TOOLS
 
 
@@ -58,10 +59,47 @@ def test_tool_descriptions_are_json_serialisable():
 
 
 def test_tools_point_at_the_real_analysis_functions():
-    from analyst import analysis
+    from analyst import analysis, charts
 
     for name, spec in TOOLS.items():
-        assert spec.function is getattr(analysis, name)
+        module = charts if name == "create_chart" else analysis
+        assert spec.function is getattr(module, name)
+
+
+def test_chart_types_are_published_to_the_model():
+    chart_type = next(
+        argument
+        for argument in get_tool("create_chart").to_dict()["arguments"]
+        if argument["name"] == "chart_type"
+    )
+    assert chart_type["required"] is True
+    assert chart_type["allowed_values"] == [
+        "bar",
+        "line",
+        "histogram",
+        "scatter",
+        "box",
+        "correlation_heatmap",
+    ]
+
+
+def test_dispatches_a_chart_request(analysis_frame: pd.DataFrame):
+    result = run_tool(
+        analysis_frame,
+        call("create_chart", chart_type="bar", x="region", y="revenue", aggregation="sum"),
+    )
+
+    assert result.operation == "chart"
+    assert result.metadata["chart"]["type"] == "bar"
+    totals = {row["region"]: row["revenue_sum"] for row in result.rows}
+    assert totals == {"North": 210.0, "South": 120.0, "West": 120.0}
+
+
+def test_an_unknown_chart_type_is_refused_before_anything_runs(
+    analysis_frame: pd.DataFrame,
+):
+    with pytest.raises(InvalidToolArgumentsError, match="must be one of"):
+        run_tool(analysis_frame, call("create_chart", chart_type="pie", x="region"))
 
 
 def test_restrictions_are_published_to_the_model():
@@ -121,6 +159,39 @@ def test_parses_json_surrounded_by_chatter():
     )
 
     assert request.tool == "correlation"
+
+
+def test_a_tool_name_given_as_the_action_is_read_as_a_tool_call():
+    """gpt-4.1-mini, via AI Pipe, was observed replying in this shape."""
+    request = ToolRequest.from_text(
+        '{"action": "group_aggregate", "tool": "group_aggregate", '
+        '"arguments": {"group_by": "department", "aggregations": {"salary": "mean"}}}'
+    )
+
+    assert request.action == "call_tool"
+    assert request.tool == "group_aggregate"
+    assert request.arguments["group_by"] == "department"
+
+
+def test_a_tool_name_as_the_action_works_without_a_tool_field():
+    request = ToolRequest.from_text(
+        '{"action": "value_counts", "arguments": {"column": "region"}}'
+    )
+
+    assert request.action == "call_tool"
+    assert request.tool == "value_counts"
+
+
+def test_an_unregistered_name_as_the_action_is_still_rejected():
+    with pytest.raises(LLMResponseError):
+        ToolRequest.from_text('{"action": "run_python", "tool": "run_python"}')
+
+
+def test_a_tool_action_that_contradicts_the_tool_field_is_rejected():
+    with pytest.raises(LLMResponseError):
+        ToolRequest.from_text(
+            '{"action": "value_counts", "tool": "sort_rows", "arguments": {}}'
+        )
 
 
 def test_missing_arguments_default_to_empty():

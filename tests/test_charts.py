@@ -17,10 +17,12 @@ from analyst import (
     bar_chart,
     box_plot,
     correlation_heatmap,
+    create_chart,
     figure_to_png_bytes,
     group_aggregate,
     histogram,
     line_chart,
+    render_chart,
     scatter_plot,
 )
 
@@ -172,3 +174,158 @@ def test_histogram_rejects_an_untyped_all_missing_column():
 
     with pytest.raises(InvalidOperationError, match="Numeric column"):
         histogram(frame, "value")
+
+
+# --------------------------------------------------------------------------
+# the create_chart tool: plan a chart, return the numbers behind it
+# --------------------------------------------------------------------------
+
+
+def test_an_aggregated_bar_chart_returns_the_plotted_totals(analysis_frame):
+    result = create_chart(analysis_frame, "bar", x="region", y="revenue", aggregation="sum")
+
+    totals = {row["region"]: row["revenue_sum"] for row in result.rows}
+    assert totals == {"North": 210.0, "South": 120.0, "West": 120.0}
+    assert result.operation == "chart"
+    assert result.metadata["chart"]["type"] == "bar"
+    assert result.metadata["chart"]["title"] == "revenue_sum by region"
+
+
+def test_counts_rows_per_category_without_a_y_column(analysis_frame):
+    result = create_chart(analysis_frame, "bar", x="region", aggregation="count")
+
+    counts = {row["region"]: row["count"] for row in result.rows}
+    assert counts == {"North": 3, "South": 2, "West": 1}
+
+
+def test_a_line_chart_over_time_buckets_by_period(analysis_frame):
+    result = create_chart(
+        analysis_frame, "line", x="sold_at", y="revenue", aggregation="sum", period="year"
+    )
+
+    totals = {row["period"]: row["revenue_sum"] for row in result.rows}
+    assert totals == {"2024": 420.0, "2025": 30.0}
+
+
+def test_a_period_chart_without_y_counts_rows(analysis_frame):
+    result = create_chart(analysis_frame, "line", x="sold_at", period="month")
+
+    assert {row["period"]: row["row_count"] for row in result.rows}["2024-01"] == 2
+
+
+def test_a_histogram_returns_its_bin_counts(analysis_frame):
+    result = create_chart(analysis_frame, "histogram", x="units", bins=3)
+
+    assert len(result.rows) == 3
+    assert sum(row["count"] for row in result.rows) == len(analysis_frame)
+    assert result.rows[0]["bin_start"] == 3.0
+    assert result.rows[-1]["bin_end"] == 12.0
+
+
+def test_a_box_plot_returns_its_five_numbers(analysis_frame):
+    row = create_chart(analysis_frame, "box", columns=["units"]).rows[0]
+
+    assert row["column"] == "units"
+    assert row["minimum"] == 3.0
+    assert row["maximum"] == 12.0
+    assert row["median"] == 7.5
+
+
+def test_a_scatter_plot_returns_its_points(analysis_frame):
+    result = create_chart(analysis_frame, "scatter", x="units", y="revenue")
+
+    assert result.row_count == 6
+    assert result.metadata["point_count"] == 6
+
+
+def test_a_heatmap_returns_the_correlation_matrix(analysis_frame):
+    result = create_chart(analysis_frame, "correlation_heatmap", columns=["units", "revenue"])
+
+    assert result.rows[0]["revenue"] == pytest.approx(1.0)
+
+
+def test_create_chart_never_touches_the_frame(analysis_frame):
+    before = analysis_frame.copy(deep=True)
+
+    create_chart(analysis_frame, "line", x="sold_at", y="revenue", aggregation="mean", period="month")
+
+    assert analysis_frame.equals(before)
+
+
+def test_create_chart_result_is_json_serialisable(analysis_frame):
+    import json
+
+    result = create_chart(analysis_frame, "bar", x="region", y="revenue", aggregation="mean")
+
+    assert json.loads(json.dumps(result.to_dict()))["metadata"]["chart"]["type"] == "bar"
+
+
+@pytest.mark.parametrize(
+    "arguments, message",
+    [
+        ({"chart_type": "pie", "x": "region"}, "Unknown chart type"),
+        ({"chart_type": "bar"}, "needs: x"),
+        ({"chart_type": "bar", "x": "region"}, "needs: y"),
+        ({"chart_type": "scatter", "x": "units"}, "needs: y"),
+        ({"chart_type": "histogram"}, "needs: x"),
+        ({"chart_type": "box"}, "needs `columns`"),
+        ({"chart_type": "line", "x": "sold_at", "y": "revenue", "period": "month"}, "aggregation is needed"),
+        ({"chart_type": "bar", "x": "region", "y": "revenue", "aggregation": "mode"}, "Unknown aggregation"),
+        ({"chart_type": "histogram", "x": "units", "bins": 0}, "positive integer"),
+    ],
+)
+def test_create_chart_rejects_an_incomplete_request(analysis_frame, arguments, message):
+    with pytest.raises(InvalidOperationError, match=message):
+        create_chart(analysis_frame, **arguments)
+
+
+def test_create_chart_reports_a_hallucinated_column(analysis_frame):
+    with pytest.raises(ColumnNotFoundError):
+        create_chart(analysis_frame, "scatter", x="units", y="profit")
+
+
+def test_create_chart_refuses_non_numeric_values(analysis_frame):
+    with pytest.raises(InvalidOperationError, match="Numeric column"):
+        create_chart(analysis_frame, "histogram", x="region")
+
+
+# --------------------------------------------------------------------------
+# render_chart: turn a spec back into a Figure, from the same data
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"chart_type": "bar", "x": "region", "y": "revenue", "aggregation": "sum"},
+        {"chart_type": "bar", "x": "region", "aggregation": "count"},
+        {"chart_type": "line", "x": "sold_at", "y": "revenue", "aggregation": "sum", "period": "month"},
+        {"chart_type": "line", "x": "units", "y": "revenue"},
+        {"chart_type": "histogram", "x": "revenue", "bins": 4},
+        {"chart_type": "scatter", "x": "units", "y": "revenue"},
+        {"chart_type": "box", "columns": ["units", "revenue"]},
+        {"chart_type": "correlation_heatmap", "columns": ["units", "revenue"]},
+    ],
+)
+def test_every_chart_spec_renders_to_a_png(analysis_frame, arguments):
+    spec = create_chart(analysis_frame, **arguments).metadata["chart"]
+
+    figure = render_chart(analysis_frame, spec)
+
+    assert isinstance(figure, Figure)
+    assert figure_to_png_bytes(figure).startswith(PNG_MAGIC)
+    assert figure.axes[0].get_title() == spec["title"]
+
+
+def test_rendering_a_chart_opens_no_window(analysis_frame):
+    before = len(plt.get_fignums())
+    spec = create_chart(analysis_frame, "bar", x="region", aggregation="count").metadata["chart"]
+
+    render_chart(analysis_frame, spec)
+
+    assert len(plt.get_fignums()) == before
+
+
+def test_rendering_an_unknown_spec_is_refused(analysis_frame):
+    with pytest.raises(InvalidOperationError, match="Unknown chart type"):
+        render_chart(analysis_frame, {"type": "pie"})

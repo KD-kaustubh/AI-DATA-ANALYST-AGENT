@@ -99,8 +99,8 @@ def install_fake_gemini(monkeypatch):
 # --------------------------------------------------------------------------
 
 
-def test_both_providers_are_registered():
-    assert PROVIDERS == ("gemini", "groq")
+def test_all_providers_are_registered():
+    assert PROVIDERS == ("gemini", "groq", "aipipe")
     assert get_provider_settings("gemini").key_variable == "GOOGLE_API_KEY"
     assert get_provider_settings("groq").key_variable == "GROQ_API_KEY"
     assert get_provider_settings("groq").model_variable == "GROQ_MODEL_NAME"

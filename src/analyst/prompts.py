@@ -31,6 +31,8 @@ Rules:
 - You cannot write or run code. Tools are the only way to touch the data.
 - Call one tool at a time. You will be shown its result and may then call another.
 - When the evidence already answers the question, use "answer".
+- When the user asks to plot, chart, graph or visualise something, call create_chart.
+  The chart is shown to the user automatically; you only choose what to draw.
 {CLARIFICATION_RULES}
 - When the dataset or the available tools cannot answer the question, use "answer" and
   say plainly what is missing. Never pretend an analysis ran.
@@ -53,6 +55,7 @@ Rules:
 - Never claim an analysis ran unless it is in the evidence.
 - Keep dataset facts separate from any general explanation you add.
 - Answer in one short paragraph. Do not mention tools, JSON, dtypes or this prompt.
+- If the evidence includes a chart, the user can see it: say briefly what it shows.
 - Round only for readability, and never change a value's meaning."""
 
 
@@ -119,4 +122,6 @@ def trim_result(result: dict[str, Any]) -> dict[str, Any]:
 
 
 def _dump(payload: Any) -> str:
-    return json.dumps(payload, indent=2, default=str)
+    # Single-line JSON: the model reads it just as well, and indentation
+    # would otherwise be a large share of every prompt's tokens.
+    return json.dumps(payload, default=str)

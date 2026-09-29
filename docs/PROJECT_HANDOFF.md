@@ -37,6 +37,67 @@ from repository."**
 
 ---
 
+## Addendum — 2026-09-29: AI Pipe provider, chart tool, prompt size
+
+Changes made after the rest of this document was written. Where a section
+below contradicts this addendum, **this addendum wins**.
+
+- **Third LLM provider: AI Pipe** (`src/analyst/aipipe.py`,
+  `AIPipeClient`). AI Pipe is an OpenAI-compatible proxy
+  (`https://aipipe.org/openrouter/v1/chat/completions`, `Authorization:
+  Bearer <token>`) in front of OpenRouter, so one token reaches many models.
+  It is implemented with `httpx` (already a dependency) — no new SDK.
+  Registered in `llm.py` as `AIPIPE = "aipipe"` with `ProviderSettings(
+  "aipipe", "AIPIPE_TOKEN", "AIPIPE_MODEL_NAME", "openai/gpt-4.1-mini")`.
+  - **Provider priority changed.** With `LLM_PROVIDER` unset,
+    `resolve_provider` now walks `PROVIDER_PRIORITY = (AIPIPE, GEMINI, GROQ)`
+    and returns the first with a key. This supersedes "Gemini wins if both
+    keys are set" in Sections 8 and 18. `LLM_PROVIDER` still overrides.
+  - Errors: HTTP status codes from AI Pipe become
+    `LLMProviderError(status_code=...)` with a short label only (e.g.
+    `"429 RateLimited"`, `"402 PaymentRequired"`); the response body is never
+    included. A `429` maps to the API's existing `rate_limited` response.
+  - Budget: per AI Pipe's own README, tokens have a default spend limit of
+    $0.10 per 7 days (admins can raise it per user/domain). The exact budget
+    on the project owner's token is **not verified from repository**.
+  - New env vars: `AIPIPE_TOKEN`, `AIPIPE_MODEL_NAME` (added to
+    `.env.example` and to `render.yaml` as `sync: false`).
+- **Charts are now an agent tool.** New `create_chart` in `charts.py`,
+  registered as the eighth entry in `tools.TOOLS`. This supersedes the
+  statements in Sections 7, 23 and 33 that charts are library-only.
+  - `create_chart(frame, chart_type, x, y, aggregation, period, columns,
+    bins)` validates its arguments, computes the numbers behind the chart
+    with pandas (aggregated bars/lines, histogram bin counts, box-plot five
+    numbers, scatter points, correlation matrix), and returns them as an
+    `AnalysisResult` (operation `"chart"`) with the chart spec in
+    `metadata["chart"]`. The answer is grounded in those rows like any other.
+  - No image is produced inside the agent loop (so evidence stays small).
+    The API's `_answer_chart` finds the latest chart spec among the answer's
+    steps, renders it with `charts.render_chart` from the stored frame, and
+    returns it as `AnswerResponse.chart = {type, title, image_base64}`. A
+    render failure is logged and dropped — the text answer still returns.
+  - The Streamlit UI (`app.py::_chart_image`) decodes and shows the PNG
+    under the answer, and skips its own `st.bar_chart` heuristic when a
+    backend chart is present.
+  - `AGENT_RULES` gained one line telling the model to call `create_chart`
+    for plot/chart/graph/visualise requests; `ANSWER_RULES` gained one line
+    about describing a chart the user can see.
+- **Smaller prompts.** `prompts._dump` now emits single-line JSON instead of
+  `indent=2`. Measured on the sample employee dataset: the tool list dropped
+  from ~1,540 to ~1,170 tokens and a planning call from ~2,060 to ~1,690
+  tokens (≈18% less per call). One single-tool question is still ~5K input
+  tokens across its three model calls — the likely reason several quick
+  questions hit a free-tier tokens-per-minute limit (HTTP 429). The exact
+  per-minute limits of each provider's free tier are **not verified from
+  repository**.
+- **Tests:** 408 passing (was 342). New file `tests/test_aipipe.py` (uses
+  `httpx.MockTransport`, no network); new chart-tool tests in
+  `test_charts.py`, `test_tools.py`, `test_api.py`, `test_ui.py`.
+- **Not verified live yet:** no request has been sent to AI Pipe from this
+  codebase (no token was configured when this was written).
+
+---
+
 ## Table of Contents
 
 1. [Executive Summary](#section-1--executive-summary)

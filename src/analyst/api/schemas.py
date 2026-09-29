@@ -100,6 +100,14 @@ class GroundingInfo(BaseModel):
     unsupported: list[str]
 
 
+class ChartInfo(BaseModel):
+    """A chart the agent drew, as a PNG image."""
+
+    type: str
+    title: str | None = None
+    image_base64: str
+
+
 class AnswerResponse(BaseModel):
     """The analyst's reply and how it was reached."""
 
@@ -112,6 +120,7 @@ class AnswerResponse(BaseModel):
     steps: list[StepInfo]
     result: dict[str, Any] | None = None
     grounding: GroundingInfo | None = None
+    chart: ChartInfo | None = None
 
 
 class ErrorResponse(BaseModel):
@@ -157,7 +166,10 @@ def session_response(session: StoredSession) -> SessionResponse:
 
 
 def answer_response(
-    answer: Answer, dataset_id: str, session_id: str | None = None
+    answer: Answer,
+    dataset_id: str,
+    session_id: str | None = None,
+    chart: ChartInfo | None = None,
 ) -> AnswerResponse:
     """Flatten an agent Answer into the response shape.
 
@@ -185,4 +197,5 @@ def answer_response(
         grounding=(
             GroundingInfo(**answer.grounding) if answer.grounding else None
         ),
+        chart=chart,
     )

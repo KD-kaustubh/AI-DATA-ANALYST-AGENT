@@ -7,22 +7,26 @@ happens here.
 
 from __future__ import annotations
 
+import base64
 import logging
 import os
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import AsyncIterator, Callable
+from typing import Any, AsyncIterator, Callable
+
+import pandas as pd
 
 from fastapi import APIRouter, Depends, FastAPI, File, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from analyst import __version__
-from analyst.agent import answer_question
+from analyst.agent import Answer, answer_question
 from analyst.api.schemas import (
     AnalyzeRequest,
     AnswerResponse,
+    ChartInfo,
     DatasetSummary,
     ErrorResponse,
     HealthResponse,
@@ -34,6 +38,7 @@ from analyst.api.schemas import (
     session_response,
 )
 from analyst.api.store import Store, UnknownResource
+from analyst.charts import figure_to_png_bytes, render_chart
 from analyst.errors import (
     AnalysisError,
     DatasetError,
@@ -89,7 +94,7 @@ def create_app(
         else:
             logger.warning(
                 "Starting with no LLM provider configured "
-                "(set GOOGLE_API_KEY or GROQ_API_KEY)."
+                "(set AIPIPE_TOKEN, GOOGLE_API_KEY or GROQ_API_KEY)."
             )
         yield
 
@@ -210,7 +215,9 @@ def _build_router() -> APIRouter:
             build_client(http_request),
             profile=dataset.profile,
         )
-        return answer_response(answer, dataset.dataset_id)
+        return answer_response(
+            answer, dataset.dataset_id, chart=_answer_chart(answer, dataset.frame)
+        )
 
     @router.post(
         "/sessions",
@@ -252,7 +259,12 @@ def _build_router() -> APIRouter:
         """Ask a question, using and extending the conversation."""
         session = store.session(session_id)
         answer = session.conversation.ask(body.question)
-        return answer_response(answer, session.dataset_id, session.session_id)
+        return answer_response(
+            answer,
+            session.dataset_id,
+            session.session_id,
+            chart=_answer_chart(answer, session.conversation.frame),
+        )
 
     @router.delete(
         "/sessions/{session_id}",
@@ -326,6 +338,36 @@ def _register_error_handlers(app: FastAPI) -> None:
             "The analyst failed to handle that request.",
             status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
+
+
+def _answer_chart(answer: Answer, frame: pd.DataFrame) -> ChartInfo | None:
+    """Render the chart the agent asked for, if it asked for one.
+
+    The latest successful create_chart step wins. A chart that fails to
+    render is dropped with a warning rather than failing an answer that is
+    otherwise complete.
+    """
+    spec = _chart_spec(answer)
+    if spec is None:
+        return None
+    try:
+        png = figure_to_png_bytes(render_chart(frame, spec))
+    except AnalysisError as exc:
+        logger.warning("Could not render %s chart: %s", spec.get("type"), exc)
+        return None
+    return ChartInfo(
+        type=str(spec.get("type")),
+        title=spec.get("title"),
+        image_base64=base64.b64encode(png).decode("ascii"),
+    )
+
+
+def _chart_spec(answer: Answer) -> dict[str, Any] | None:
+    for step in reversed(answer.steps):
+        chart = ((step.result or {}).get("metadata") or {}).get("chart")
+        if chart:
+            return chart
+    return None
 
 
 def _checked_suffix(filename: str | None) -> str:
