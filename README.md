@@ -17,23 +17,25 @@ conversation.
 | --- | --- | --- |
 | <img src="docs/media/landing-light.png" alt="Landing page with an upload area, sample data button and four starter questions"> | <img src="docs/media/answer-dark.png" alt="The same answers in the dark theme, with a chart"> | <img src="docs/media/phone.png" width="200" alt="The app on a 375 pixel wide phone screen"> |
 
-**🔗 Live Demo:** **[ai-data-analyst-ui-tfvu.onrender.com](https://ai-data-analyst-ui-tfvu.onrender.com)**
+**🔗 Live Demo:** **[ai-data-analyst-web.onrender.com](https://ai-data-analyst-web.onrender.com)**
 
 | Link | URL |
 | --- | --- |
-| UI (start here) | <https://ai-data-analyst-ui-tfvu.onrender.com> |
+| Web app (start here) | <https://ai-data-analyst-web.onrender.com> |
+| Streamlit UI | <https://ai-data-analyst-ui-tfvu.onrender.com> |
 | API | <https://ai-data-analyst-api-8b3n.onrender.com> |
 | API health | <https://ai-data-analyst-api-8b3n.onrender.com/api/health> |
 
-The API and UI are deployed as two separate services on Render, in the same
-containers used locally (`Dockerfile.api` / `Dockerfile.ui`). The free tier
+The React web app is a Render static site; the API and Streamlit UI are
+separate Docker services, in the same containers used locally
+(`Dockerfile.api` / `Dockerfile.ui`). The free tier
 sleeps after inactivity, so the first request after a while can take a few
 seconds to wake up.
 
 **Status:** deployed and verified end to end — dataset upload, profiling,
 natural-language analysis, follow-up questions, and grounded answers have
-all been exercised against the live app running on Groq
-(`openai/gpt-oss-120b`). 437 backend tests, 40 frontend unit tests and 18
+all been exercised against the live app running on AI Pipe
+(`openai/gpt-4.1-mini`). 442 backend tests, 40 frontend unit tests and 18
 browser end-to-end tests, 0 known failures.
 
 ## The problem this solves
@@ -99,11 +101,11 @@ or a query string. The dispatcher looks the name up in a fixed registry and
 rejects anything else. There is no `eval`, no `exec` and no dynamic import
 driven by model output anywhere in this path.
 
-**In production:** Streamlit + FastAPI are each deployed to Render as a
-separate Docker web service; the LLM provider is Groq
-(`openai/gpt-oss-120b`). Locally, the same two containers run through
-`docker compose`, and either Gemini or Groq can be selected with one
-environment variable.
+**In production:** the React web app is a Render static site, and
+Streamlit + FastAPI are each deployed to Render as a separate Docker web
+service; the LLM provider is AI Pipe (`openai/gpt-4.1-mini`). Locally, the
+same two containers run through `docker compose`, and AI Pipe, Gemini or
+Groq can be selected with one environment variable.
 
 | Layer | Module | Role |
 |---|---|---|
@@ -207,7 +209,7 @@ first one with a key, in the order **AI Pipe → Gemini → Groq**.
   AI Pipe tokens carry a spending budget ($0.10/week by default, per AI
   Pipe's own docs), so cheaper models go further.
 
-- **Currently deployed:** Groq, model `openai/gpt-oss-120b` — this is what
+- **Currently deployed:** AI Pipe, model `openai/gpt-4.1-mini` — this is what
   `/api/health` on the live deployment reports, and what the live demo runs
   on.
 - **Gemini** (`gemini-2.5-flash` by default) is fully implemented and
@@ -309,12 +311,13 @@ persistent volume.
 
 ## Deployment
 
-**Live now** on [Render](https://render.com), deployed as two separate
-Docker web services from the same `Dockerfile.api` / `Dockerfile.ui` used
-locally — no code written specifically for deployment, beyond honoring a
-platform-provided `$PORT`:
+**Live now** on [Render](https://render.com): the React web app as a static
+site, and the API and Streamlit UI as two separate Docker web services from
+the same `Dockerfile.api` / `Dockerfile.ui` used locally — no code written
+specifically for deployment, beyond honoring a platform-provided `$PORT`:
 
-- UI: https://ai-data-analyst-ui-tfvu.onrender.com
+- Web app: https://ai-data-analyst-web.onrender.com
+- Streamlit UI: https://ai-data-analyst-ui-tfvu.onrender.com
 - API: https://ai-data-analyst-api-8b3n.onrender.com
 
 The API and UI are independent services with no shared process or disk —
@@ -506,7 +509,7 @@ restart recovery, a failed question going back to its own dataset's box,
 theme persistence, a 375 px phone layout, keyboard-only use and reduced
 motion: 18 tests. The frontend also has 40 unit tests (Vitest).
 
-**437 backend tests, all passing**, covering every module: dataset loading and
+**442 backend tests, all passing**, covering every module: dataset loading and
 validation, profiling, the seven analysis operations, all six charts and the
 `create_chart` tool, all three providers (against stubbed SDKs — no network or API key needed), the tool
 registry and dispatcher, the agent loop, conversation/follow-up behavior,

@@ -162,6 +162,10 @@ def test_rules_forbid_inventing_numbers_and_running_code():
     assert "Never pretend an analysis ran" in AGENT_RULES
 
 
+def test_rules_say_each_tool_reads_the_whole_dataset():
+    assert "never an earlier step's result" in AGENT_RULES
+
+
 def test_rules_cover_all_three_actions():
     for action in ("call_tool", "answer", "clarification"):
         assert action in AGENT_RULES

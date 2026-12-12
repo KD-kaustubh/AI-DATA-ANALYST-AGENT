@@ -160,29 +160,49 @@ def group_aggregate(
     frame: pd.DataFrame,
     group_by: str | Sequence[str],
     aggregations: Mapping[str, str | Sequence[str]],
+    *,
+    sort_by: str | None = None,
+    ascending: bool = True,
+    limit: int | None = None,
 ) -> AnalysisResult:
     """Group by one or more columns and aggregate other columns.
 
     `aggregations` maps a column to one aggregation or a list of them, for
-    example `{"revenue": ["sum", "mean"], "units": "sum"}`.
+    example `{"revenue": ["sum", "mean"], "units": "sum"}`. `sort_by` orders
+    the groups by an output column such as `revenue_sum`, so a "top region"
+    question needs one step: the other tools never see this result.
     """
     group_columns = _as_list(group_by)
     if not group_columns:
         raise InvalidOperationError("At least one grouping column is required.")
     require_columns(frame, group_columns)
+    _check_limit(limit)
 
     spec = _aggregation_spec(frame, aggregations)
     grouped = frame.groupby(group_columns, dropna=False, sort=True).agg(spec)
     grouped.columns = [f"{column}_{name}" for column, name in grouped.columns]
     grouped = grouped.reset_index()
+    group_count = len(grouped)
+
+    if sort_by is not None:
+        require_columns(grouped, [sort_by])
+        grouped = grouped.sort_values(by=sort_by, ascending=bool(ascending), kind="stable")
+    if limit is not None:
+        grouped = grouped.head(limit)
 
     return AnalysisResult(
         operation="group_aggregate",
         columns=group_columns + list(spec),
-        parameters={"group_by": group_columns, "aggregations": spec},
+        parameters={
+            "group_by": group_columns,
+            "aggregations": spec,
+            "sort_by": sort_by,
+            "ascending": bool(ascending),
+            "limit": limit,
+        },
         rows=_records(grouped),
         row_count=len(grouped),
-        metadata={"source_rows": len(frame), "group_count": len(grouped)},
+        metadata={"source_rows": len(frame), "group_count": group_count},
     )
 
 

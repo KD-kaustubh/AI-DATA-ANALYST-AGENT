@@ -244,6 +244,28 @@ def test_dispatches_to_the_real_operation(analysis_frame: pd.DataFrame):
     assert totals == {"North": 210.0, "South": 120.0, "West": 120.0}
 
 
+def test_dispatches_a_sorted_grouping(analysis_frame: pd.DataFrame):
+    result = run_tool(
+        analysis_frame,
+        call(
+            "group_aggregate",
+            group_by="region",
+            aggregations={"revenue": "sum"},
+            sort_by="revenue_sum",
+            ascending=False,
+            limit=1,
+        ),
+    )
+
+    assert [row["region"] for row in result.rows] == ["North"]
+
+
+def test_sort_rows_points_group_rankings_at_group_aggregate():
+    purpose = get_tool("sort_rows").purpose
+
+    assert "group_aggregate" in purpose and "sort_by" in purpose
+
+
 def test_dispatches_a_filter(analysis_frame: pd.DataFrame):
     result = run_tool(
         analysis_frame,

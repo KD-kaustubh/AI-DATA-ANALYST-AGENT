@@ -233,6 +233,25 @@ def test_supports_several_aggregations_at_once(analysis_frame: pd.DataFrame):
     assert row["units_min"] == 3
 
 
+def test_group_sorts_and_limits_its_groups(analysis_frame: pd.DataFrame):
+    result = group_aggregate(
+        analysis_frame,
+        "region",
+        {"revenue": "sum"},
+        sort_by="revenue_sum",
+        ascending=False,
+        limit=1,
+    )
+
+    assert result.rows == [{"region": "North", "revenue_sum": 210.0}]
+    assert result.metadata["group_count"] == 3
+
+
+def test_group_sort_names_the_columns_it_can_sort_by(analysis_frame: pd.DataFrame):
+    with pytest.raises(ColumnNotFoundError, match="revenue_sum"):
+        group_aggregate(analysis_frame, "region", {"revenue": "sum"}, sort_by="revenue")
+
+
 def test_group_rejects_an_unknown_aggregation(analysis_frame: pd.DataFrame):
     with pytest.raises(InvalidOperationError, match="Unknown aggregation"):
         group_aggregate(analysis_frame, "region", {"revenue": "kurtosis"})

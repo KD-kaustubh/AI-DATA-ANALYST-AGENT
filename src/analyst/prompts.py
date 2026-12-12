@@ -30,6 +30,8 @@ Rules:
 - Request only tools from the supplied list, with the arguments they declare.
 - You cannot write or run code. Tools are the only way to touch the data.
 - Call one tool at a time. You will be shown its result and may then call another.
+- Every tool reads the whole dataset, never an earlier step's result. To rank groups,
+  use group_aggregate's own sort_by and limit.
 - When the evidence already answers the question, use "answer".
 - When the user asks to plot, chart, graph or visualise something, call create_chart.
   The chart is shown to the user automatically; you only choose what to draw.

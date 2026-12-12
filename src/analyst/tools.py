@@ -175,7 +175,11 @@ TOOLS: dict[str, ToolSpec] = {
         ),
         ToolSpec(
             name="sort_rows",
-            purpose="Order rows by one or more columns, for example to find the largest values.",
+            purpose=(
+                "Order the dataset's rows by one or more columns, for example to find "
+                "the largest single orders. To rank groups (top region, best product), "
+                "use group_aggregate with sort_by instead."
+            ),
             arguments=(
                 ToolArgument(
                     name="by",
@@ -218,6 +222,25 @@ TOOLS: dict[str, ToolSpec] = {
                         "sum, mean and median need a numeric column."
                     ),
                     required=True,
+                ),
+                ToolArgument(
+                    name="sort_by",
+                    types=("string",),
+                    description=(
+                        "Order the groups by a result column, named column_aggregation, "
+                        "e.g. revenue_sum. Use with ascending and limit for top or "
+                        "bottom groups."
+                    ),
+                ),
+                ToolArgument(
+                    name="ascending",
+                    types=("boolean",),
+                    description="True for smallest first, false for largest first.",
+                ),
+                ToolArgument(
+                    name="limit",
+                    types=("integer",),
+                    description="Maximum groups to return, e.g. 1 for the top group.",
                 ),
             ),
             function=group_aggregate,

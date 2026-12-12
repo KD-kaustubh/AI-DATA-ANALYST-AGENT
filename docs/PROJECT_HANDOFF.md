@@ -86,6 +86,15 @@ document contradicts this addendum, **this addendum wins**. Design and plan:
   balance, not the owner's budget, which showed about $0.02 used of a $2
   limit on `https://aipipe.org/usage`. The direct OpenAI route answered
   normally.
+- **Ranking groups in one step.** `group_aggregate` takes optional
+  `sort_by` (an output column such as `revenue_sum`), `ascending` and
+  `limit`. Reason: every tool reads the whole dataset, never an earlier
+  step's result, so "which region earns most?" used to aggregate, then
+  call `sort_rows by=revenue_sum` (refused: no such column), and loop until
+  the 5-step limit. The agent rules and `sort_rows`' description now say
+  so; live, the question answers in one step.
+- **Live:** web app at `https://ai-data-analyst-web.onrender.com`; the api
+  service's `CORS_ORIGINS` is set to that URL.
 - **Charts:** `figure_to_png_bytes(..., transparent=False)` gained the
   `transparent` flag; the API passes `True`. The library default is
   unchanged.
@@ -93,7 +102,7 @@ document contradicts this addendum, **this addendum wins**. Design and plan:
   (`rootDir: web`, `npm ci && npm run build`, publish `dist`, SPA rewrite,
   `VITE_API_URL` as `sync: false`). After creating it, add its URL to the
   api service's `CORS_ORIGINS`.
-- **Tests:** 437 backend (pytest, warnings are errors), 40 frontend unit
+- **Tests:** 442 backend (pytest, warnings are errors), 40 frontend unit
   (Vitest), 18 browser end-to-end (Playwright against a scripted fake API,
   `npm run e2e`), plus one live run against the real API
   (`LIVE_E2E=1 npm run e2e:live`). The live run passed on AI Pipe with
