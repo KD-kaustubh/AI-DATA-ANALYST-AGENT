@@ -1,0 +1,1001 @@
+order_id,order_date,region,product,channel,units,unit_price,discount,revenue
+A0001,2025-08-08,South,Notebook pack,Online,12,12.00,0.19,116.64
+A0002,2025-11-12,South,Office chair,Retail,8,189.00,0.15,1285.20
+A0003,2025-09-08,East,Desk lamp,Online,26,34.00,0.18,724.88
+A0004,2025-01-12,South,Desk lamp,Online,14,34.00,0.01,471.24
+A0005,2025-03-05,West,Monitor stand,Online,12,59.00,0.02,693.84
+A0006,2025-07-23,East,Office chair,Online,9,189.00,0.26,1258.74
+A0007,2025-07-05,North,Office chair,Online,2,189.00,0.20,302.40
+A0008,2025-09-10,West,Desk lamp,Online,33,34.00,0.03,1088.34
+A0009,2025-01-06,South,Monitor stand,Online,15,59.00,0.22,690.30
+A0010,2025-12-08,South,Headphones,Online,14,129.00,0.04,1733.76
+A0011,2025-12-30,East,Notebook pack,Online,20,12.00,0.18,196.80
+A0012,2025-04-28,East,Office chair,Online,22,189.00,0.30,2910.60
+A0013,2025-11-21,South,Keyboard,Online,3,79.00,0.09,215.67
+A0014,2025-10-14,West,Desk lamp,Online,30,34.00,0.29,724.20
+A0015,2025-03-07,East,Headphones,Online,10,129.00,0.20,1032.00
+A0016,2025-05-03,North,Keyboard,Online,19,79.00,0.04,1440.96
+A0017,2025-11-12,South,Desk lamp,Retail,23,34.00,0.06,735.08
+A0018,2025-08-09,South,Office chair,Online,16,189.00,0.09,2751.84
+A0019,2025-04-11,South,Desk lamp,Online,20,34.00,0.30,476.00
+A0020,2025-03-01,North,Keyboard,Online,9,79.00,0.13,618.57
+A0021,2025-09-08,South,Monitor stand,Online,12,59.00,0.16,594.72
+A0022,2025-08-04,North,Office chair,Online,9,189.00,0.07,1581.93
+A0023,2025-03-03,East,Office chair,Online,8,189.00,0.17,1254.96
+A0024,2025-03-17,South,Monitor stand,Retail,16,59.00,0.05,896.80
+A0025,2025-11-13,East,Notebook pack,Online,5,12.00,0.24,45.60
+A0026,2025-03-18,South,Keyboard,Online,16,79.00,0.22,985.92
+A0027,2025-01-20,North,Office chair,Online,14,189.00,0.30,1852.20
+A0028,2025-10-25,East,Notebook pack,Retail,11,12.00,0.26,97.68
+A0029,2025-09-06,South,Notebook pack,Online,20,12.00,0.11,213.60
+A0030,2025-01-08,North,Keyboard,Retail,18,79.00,0.21,1123.38
+A0031,2025-02-22,South,Desk lamp,Online,5,34.00,0.17,141.10
+A0032,2025-09-19,West,Headphones,Online,24,129.00,0.13,2693.52
+A0033,2025-06-21,South,Monitor stand,Online,7,59.00,0.15,351.05
+A0034,2025-04-08,East,Keyboard,Online,3,79.00,,237.00
+A0035,2025-02-24,West,Desk lamp,Online,14,34.00,0.25,357.00
+A0036,2025-01-21,South,Office chair,Retail,2,189.00,0.23,291.06
+A0037,2025-08-30,West,Keyboard,Retail,6,79.00,0.03,459.78
+A0038,2025-01-22,South,Headphones,Retail,17,129.00,,2193.00
+A0039,2025-05-25,South,Office chair,Retail,4,189.00,0.29,536.76
+A0040,2025-04-08,East,Notebook pack,Retail,15,12.00,0.09,163.80
+A0041,2025-06-30,West,Keyboard,Retail,18,79.00,0.30,995.40
+A0042,2025-10-07,South,Keyboard,Retail,10,79.00,0.10,711.00
+A0043,2025-11-18,South,Monitor stand,Online,22,59.00,0.26,960.52
+A0044,2025-09-10,North,Office chair,Online,8,189.00,0.23,1164.24
+A0045,2025-09-27,East,Office chair,Retail,17,189.00,0.02,3148.74
+A0046,2025-07-02,West,Headphones,Online,14,129.00,0.22,1408.68
+A0047,2025-07-09,North,Office chair,Online,3,189.00,0.25,425.25
+A0048,2025-11-02,East,Desk lamp,Online,9,34.00,0.08,281.52
+A0049,2025-11-09,East,Notebook pack,Online,3,12.00,0.07,33.48
+A0050,2025-06-25,South,Office chair,Retail,11,189.00,0.03,2016.63
+A0051,2025-10-13,East,Notebook pack,Online,2,12.00,0.10,21.60
+A0052,2025-03-29,North,Notebook pack,Online,19,12.00,0.19,184.68
+A0053,2025-01-12,East,Headphones,Online,5,129.00,0.15,548.25
+A0054,2025-02-20,North,Headphones,Online,19,129.00,0.15,2083.35
+A0055,2025-12-14,North,Desk lamp,Online,21,34.00,0.23,549.78
+A0056,2025-03-30,North,Keyboard,Online,13,79.00,0.28,739.44
+A0057,2025-07-10,East,Desk lamp,Retail,8,34.00,0.10,244.80
+A0058,2025-09-17,West,Office chair,Online,7,189.00,0.15,1124.55
+A0059,2025-03-10,West,Desk lamp,Online,28,34.00,0.14,818.72
+A0060,2025-07-05,East,Monitor stand,Online,28,59.00,0.10,1486.80
+A0061,2025-03-16,East,Headphones,Online,12,129.00,0.15,1315.80
+A0062,2025-01-13,West,Monitor stand,Online,6,59.00,0.01,350.46
+A0063,2025-09-01,North,Notebook pack,Retail,23,12.00,0.18,226.32
+A0064,2025-07-20,South,Keyboard,Online,10,79.00,0.00,790.00
+A0065,2025-09-16,North,Headphones,Online,11,129.00,0.28,1021.68
+A0066,2025-04-12,East,Notebook pack,Online,1,12.00,0.15,10.20
+A0067,2025-06-11,South,Headphones,Online,15,129.00,0.28,1393.20
+A0068,2025-11-01,South,Desk lamp,Online,13,34.00,0.20,353.60
+A0069,2025-07-22,East,Notebook pack,Retail,29,12.00,0.24,264.48
+A0070,2025-12-16,West,Desk lamp,Online,39,34.00,0.15,1127.10
+A0071,2025-11-16,East,Headphones,Online,28,129.00,0.28,2600.64
+A0072,2025-08-28,South,Desk lamp,Online,17,34.00,0.04,554.88
+A0073,2025-03-29,East,Monitor stand,Retail,10,59.00,0.22,460.20
+A0074,2025-01-06,East,Notebook pack,Online,13,12.00,0.14,134.16
+A0075,2025-05-20,West,Keyboard,Online,14,79.00,0.30,774.20
+A0076,2025-03-05,East,Desk lamp,Retail,11,34.00,0.25,280.50
+A0077,2025-05-24,East,Office chair,Online,18,189.00,0.17,2823.66
+A0078,2025-07-19,East,Notebook pack,Online,2,12.00,0.27,17.52
+A0079,2025-01-01,North,Keyboard,Online,15,79.00,0.00,1185.00
+A0080,2025-05-29,West,Monitor stand,Online,23,59.00,0.01,1343.43
+A0081,2025-08-17,East,Notebook pack,Online,13,12.00,0.12,137.28
+A0082,2025-08-04,North,Desk lamp,Retail,8,34.00,0.28,195.84
+A0083,2025-06-07,East,Monitor stand,Retail,25,59.00,0.10,1327.50
+A0084,2025-11-28,East,Notebook pack,Online,5,12.00,0.29,42.60
+A0085,2025-07-04,West,Desk lamp,Retail,32,34.00,0.29,772.48
+A0086,2025-03-23,West,Office chair,Online,11,189.00,0.09,1891.89
+A0087,2025-12-11,East,Office chair,Online,13,189.00,0.05,2334.15
+A0088,2025-07-28,West,Keyboard,Online,30,79.00,0.26,1753.80
+A0089,2025-06-11,East,Monitor stand,Online,18,59.00,0.12,934.56
+A0090,2025-03-05,North,Headphones,Online,7,129.00,,903.00
+A0091,2025-02-15,East,Office chair,Online,11,189.00,0.04,1995.84
+A0092,2025-09-16,North,Office chair,Online,10,189.00,0.14,1625.40
+A0093,2025-10-25,North,Office chair,Online,26,189.00,0.29,3488.94
+A0094,2025-06-20,North,Keyboard,Online,19,79.00,0.12,1320.88
+A0095,2025-05-18,North,Notebook pack,Online,4,12.00,0.26,35.52
+A0096,2025-02-04,East,Keyboard,Online,23,79.00,0.20,1453.60
+A0097,2025-07-11,West,Notebook pack,Online,7,12.00,0.12,73.92
+A0098,2025-09-14,East,Monitor stand,Online,12,59.00,0.19,573.48
+A0099,2025-11-15,West,Office chair,Online,19,189.00,0.22,2800.98
+A0100,2025-07-28,South,Notebook pack,Online,10,12.00,0.05,114.00
+A0101,2025-01-18,North,Monitor stand,Retail,9,59.00,0.30,371.70
+A0102,2025-09-22,South,Monitor stand,Online,14,59.00,0.03,801.22
+A0103,2025-11-05,South,Desk lamp,Online,19,34.00,0.02,633.08
+A0104,2025-08-15,West,Office chair,Online,33,189.00,0.13,5426.19
+A0105,2025-01-08,South,Desk lamp,Online,8,34.00,0.00,272.00
+A0106,2025-12-18,West,Office chair,Online,7,189.00,0.24,1005.48
+A0107,2025-12-23,West,Notebook pack,Online,28,12.00,0.25,252.00
+A0108,2025-03-19,North,Notebook pack,Retail,5,12.00,0.00,60.00
+A0109,2025-12-15,East,Keyboard,Online,22,79.00,0.24,1320.88
+A0110,2025-01-06,West,Office chair,Online,9,189.00,0.08,1564.92
+A0111,2025-11-25,West,Keyboard,Online,1,79.00,0.01,78.21
+A0112,2025-12-05,South,Notebook pack,Retail,4,12.00,0.08,44.16
+A0113,2025-01-26,East,Keyboard,Online,15,79.00,0.02,1161.30
+A0114,2025-11-19,East,Keyboard,Online,27,79.00,0.13,1855.71
+A0115,2025-02-07,West,Office chair,Online,16,189.00,0.17,2509.92
+A0116,2025-06-05,South,Monitor stand,Online,15,59.00,0.19,716.85
+A0117,2025-08-26,East,Notebook pack,Online,24,12.00,0.14,247.68
+A0118,2025-08-27,South,Office chair,Retail,10,189.00,0.27,1379.70
+A0119,2025-02-05,South,Notebook pack,Online,9,12.00,0.10,97.20
+A0120,2025-09-22,South,Notebook pack,Online,23,12.00,0.14,237.36
+A0121,2025-04-19,South,Monitor stand,Online,4,59.00,,236.00
+A0122,2025-09-16,North,Office chair,Online,23,189.00,0.22,3390.66
+A0123,2025-07-20,South,Monitor stand,Retail,7,59.00,0.26,305.62
+A0124,2025-09-27,East,Monitor stand,Online,19,59.00,0.09,1020.11
+A0125,2025-05-31,South,Office chair,Online,4,189.00,0.24,574.56
+A0126,2025-07-24,West,Notebook pack,Retail,17,12.00,0.26,150.96
+A0127,2025-04-02,North,Keyboard,Online,3,79.00,0.05,225.15
+A0128,2025-03-28,North,Monitor stand,Online,16,59.00,0.24,717.44
+A0129,2025-04-08,West,Monitor stand,Online,2,59.00,0.23,90.86
+A0130,2025-11-22,South,Office chair,Online,17,189.00,0.27,2345.49
+A0131,2025-10-18,East,Keyboard,Online,30,79.00,0.29,1682.70
+A0132,2025-10-26,North,Notebook pack,Retail,7,12.00,0.25,63.00
+A0133,2025-05-24,East,Notebook pack,Online,10,12.00,0.01,118.80
+A0134,2025-04-16,West,Notebook pack,Online,16,12.00,0.03,186.24
+A0135,2025-11-17,South,Office chair,Retail,6,189.00,0.06,1065.96
+A0136,2025-03-24,West,Notebook pack,Online,21,12.00,0.17,209.16
+A0137,2025-06-18,East,Monitor stand,Online,13,59.00,0.20,613.60
+A0138,2025-03-21,East,Headphones,Online,3,129.00,0.05,367.65
+A0139,2025-11-15,North,Keyboard,Online,1,79.00,0.02,77.42
+A0140,2025-10-17,South,Office chair,Online,14,189.00,0.25,1984.50
+A0141,2025-12-24,North,Desk lamp,Retail,17,34.00,0.08,531.76
+A0142,2025-03-28,West,Monitor stand,Online,8,59.00,0.22,368.16
+A0143,2025-09-25,West,Monitor stand,Retail,25,59.00,0.11,1312.75
+A0144,2025-03-13,North,Keyboard,Online,22,79.00,0.22,1355.64
+A0145,2025-12-23,North,Headphones,Online,10,129.00,0.19,1044.90
+A0146,2025-12-31,West,Headphones,Retail,32,129.00,0.18,3384.96
+A0147,2025-11-27,South,Keyboard,Online,10,79.00,0.22,616.20
+A0148,2025-03-18,East,Office chair,Online,1,189.00,0.06,177.66
+A0149,2025-12-11,West,Monitor stand,Online,35,59.00,0.07,1920.45
+A0150,2025-05-02,North,Keyboard,Retail,19,79.00,0.21,1185.79
+A0151,2025-09-20,North,Office chair,Online,6,189.00,0.05,1077.30
+A0152,2025-07-25,West,Monitor stand,Retail,24,59.00,0.06,1331.04
+A0153,2025-07-05,West,Monitor stand,Online,1,59.00,0.12,51.92
+A0154,2025-02-17,East,Notebook pack,Online,2,12.00,0.06,22.56
+A0155,2025-03-30,West,Notebook pack,Online,14,12.00,0.15,142.80
+A0156,2025-03-25,South,Headphones,Online,9,129.00,0.16,975.24
+A0157,2025-01-24,West,Keyboard,Online,4,79.00,0.29,224.36
+A0158,2025-04-30,North,Office chair,Online,10,189.00,0.16,1587.60
+A0159,2025-06-13,North,Monitor stand,Online,1,59.00,0.07,54.87
+A0160,2025-06-08,West,Notebook pack,Online,20,12.00,0.28,172.80
+A0161,2025-03-14,East,Headphones,Online,15,129.00,0.20,1548.00
+A0162,2025-07-28,South,Monitor stand,Online,8,59.00,0.04,453.12
+A0163,2025-06-30,South,Office chair,Online,7,189.00,0.23,1018.71
+A0164,2025-01-16,South,Headphones,Online,2,129.00,0.04,247.68
+A0165,2025-03-09,West,Office chair,Online,11,189.00,0.17,1725.57
+A0166,2025-06-30,West,Keyboard,Online,8,79.00,0.28,455.04
+A0167,2025-12-07,West,Headphones,Online,7,129.00,0.27,659.19
+A0168,2025-09-18,South,Keyboard,Online,15,79.00,0.09,1078.35
+A0169,2025-06-01,West,Notebook pack,Online,16,12.00,0.07,178.56
+A0170,2025-02-08,North,Monitor stand,Online,18,59.00,0.18,870.84
+A0171,2025-01-21,West,Monitor stand,Online,9,59.00,0.24,403.56
+A0172,2025-09-25,West,Office chair,Online,4,189.00,0.06,710.64
+A0173,2025-10-11,East,Keyboard,Retail,24,79.00,0.05,1801.20
+A0174,2025-01-20,North,Headphones,Online,1,129.00,0.09,117.39
+A0175,2025-06-28,South,Desk lamp,Retail,11,34.00,0.11,332.86
+A0176,2025-02-01,West,Keyboard,Online,4,79.00,0.01,312.84
+A0177,2025-03-11,East,Headphones,Online,5,129.00,0.23,496.65
+A0178,2025-02-12,North,Monitor stand,Online,1,59.00,0.29,41.89
+A0179,2025-08-01,West,Monitor stand,Online,14,59.00,0.24,627.76
+A0180,2025-09-02,North,Notebook pack,Retail,12,12.00,0.21,113.76
+A0181,2025-03-19,North,Keyboard,Online,21,79.00,0.27,1211.07
+A0182,2025-05-12,South,Monitor stand,Online,11,59.00,0.23,499.73
+A0183,2025-06-15,North,Desk lamp,Online,20,34.00,0.01,673.20
+A0184,2025-10-06,East,Headphones,Online,21,129.00,0.26,2004.66
+A0185,2025-03-05,West,Monitor stand,Online,27,59.00,0.17,1322.19
+A0186,2025-03-11,South,Desk lamp,Retail,11,34.00,0.08,344.08
+A0187,2025-03-05,East,Keyboard,Online,4,79.00,0.04,303.36
+A0188,2025-12-30,West,Keyboard,Online,19,79.00,0.08,1380.92
+A0189,2025-04-13,South,Desk lamp,Online,9,34.00,0.05,290.70
+A0190,2025-12-05,South,Keyboard,Retail,11,79.00,0.16,729.96
+A0191,2025-06-11,North,Office chair,Online,23,189.00,0.23,3347.19
+A0192,2025-07-05,South,Office chair,Online,17,189.00,0.28,2313.36
+A0193,2025-12-07,North,Monitor stand,Retail,7,59.00,0.24,313.88
+A0194,2025-12-15,West,Office chair,Online,13,189.00,0.08,2260.44
+A0195,2025-12-29,North,Monitor stand,Online,6,59.00,0.07,329.22
+A0196,2025-12-19,South,Office chair,Online,24,189.00,0.21,3583.44
+A0197,2025-02-18,West,Keyboard,Online,21,79.00,0.02,1625.82
+A0198,2025-02-01,North,Notebook pack,Online,16,12.00,0.09,174.72
+A0199,2025-02-13,West,Office chair,Online,19,189.00,0.10,3231.90
+A0200,2025-02-18,East,Keyboard,Retail,1,79.00,0.14,67.94
+A0201,2025-09-10,North,Notebook pack,Online,22,12.00,0.16,221.76
+A0202,2025-12-11,North,Desk lamp,Online,31,34.00,0.15,895.90
+A0203,2025-01-02,West,Notebook pack,Online,2,12.00,0.12,21.12
+A0204,2025-02-26,East,Monitor stand,Online,4,59.00,0.27,172.28
+A0205,2025-01-13,West,Monitor stand,Online,19,59.00,0.15,952.85
+A0206,2025-12-03,North,Notebook pack,Retail,7,12.00,0.27,61.32
+A0207,2025-07-04,East,Office chair,Online,24,189.00,0.01,4490.64
+A0208,2025-09-26,East,Keyboard,Online,21,79.00,0.19,1343.79
+A0209,2025-03-03,North,Desk lamp,Online,3,34.00,0.24,77.52
+A0210,2025-02-12,East,Desk lamp,Online,22,34.00,0.24,568.48
+A0211,2025-03-29,South,Office chair,Online,11,189.00,0.20,1663.20
+A0212,2025-09-08,South,Keyboard,Online,2,79.00,0.28,113.76
+A0213,2025-03-04,North,Notebook pack,Online,1,12.00,0.20,9.60
+A0214,2025-06-27,West,Desk lamp,Online,4,34.00,0.30,95.20
+A0215,2025-09-06,East,Keyboard,Online,1,79.00,0.24,60.04
+A0216,2025-03-30,East,Headphones,Online,22,129.00,0.24,2156.88
+A0217,2025-10-05,North,Notebook pack,Online,1,12.00,0.19,9.72
+A0218,2025-11-25,South,Keyboard,Online,16,79.00,0.08,1162.88
+A0219,2025-07-14,North,Desk lamp,Online,22,34.00,0.05,710.60
+A0220,2025-09-30,South,Office chair,Online,15,189.00,0.22,2211.30
+A0221,2025-02-20,East,Headphones,Online,19,129.00,0.13,2132.37
+A0222,2025-05-14,East,Office chair,Online,13,189.00,0.22,1916.46
+A0223,2025-06-22,West,Keyboard,Retail,30,79.00,0.05,2251.50
+A0224,2025-11-18,West,Desk lamp,Online,36,34.00,0.16,1028.16
+A0225,2025-06-15,South,Keyboard,Online,19,79.00,0.08,1380.92
+A0226,2025-10-24,East,Office chair,Online,22,189.00,0.28,2993.76
+A0227,2025-06-01,North,Monitor stand,Online,19,59.00,0.15,952.85
+A0228,2025-11-17,South,Desk lamp,Online,23,34.00,0.20,625.60
+A0229,2025-10-27,East,Headphones,Online,13,129.00,0.26,1240.98
+A0230,2025-02-11,South,Headphones,Online,14,129.00,0.12,1589.28
+A0231,2025-07-01,North,Monitor stand,Online,24,59.00,0.08,1302.72
+A0232,2025-10-26,North,Notebook pack,Retail,1,12.00,0.05,11.40
+A0233,2025-01-22,North,Office chair,Retail,5,189.00,0.00,945.00
+A0234,2025-12-28,East,Notebook pack,Online,30,12.00,0.20,288.00
+A0235,2025-03-09,West,Desk lamp,Online,15,34.00,0.16,428.40
+A0236,2025-04-06,South,Office chair,Retail,13,189.00,0.16,2063.88
+A0237,2025-08-17,East,Keyboard,Online,6,79.00,0.10,426.60
+A0238,2025-03-06,North,Desk lamp,Online,15,34.00,0.14,438.60
+A0239,2025-11-06,West,Desk lamp,Retail,32,34.00,0.15,924.80
+A0240,2025-05-02,South,Headphones,Online,6,129.00,0.12,681.12
+A0241,2025-06-13,North,Desk lamp,Online,11,34.00,0.29,265.54
+A0242,2025-04-30,North,Keyboard,Online,16,79.00,0.04,1213.44
+A0243,2025-04-03,East,Keyboard,Online,9,79.00,0.04,682.56
+A0244,2025-10-28,North,Desk lamp,Online,9,34.00,0.17,253.98
+A0245,2025-09-19,North,Office chair,Online,8,189.00,0.11,1345.68
+A0246,2025-03-08,North,Office chair,Online,22,189.00,0.13,3617.46
+A0247,2025-11-01,East,Keyboard,Online,30,79.00,0.19,1919.70
+A0248,2025-08-11,East,Notebook pack,Retail,7,12.00,0.10,75.60
+A0249,2025-04-12,North,Desk lamp,Online,3,34.00,0.13,88.74
+A0250,2025-03-16,West,Keyboard,Online,23,79.00,0.14,1562.62
+A0251,2025-07-24,South,Desk lamp,Online,10,34.00,0.18,278.80
+A0252,2025-07-24,North,Headphones,Online,3,129.00,0.04,371.52
+A0253,2025-03-28,North,Office chair,Online,15,189.00,0.29,2012.85
+A0254,2025-07-27,North,Keyboard,Online,15,79.00,,1185.00
+A0255,2025-03-31,South,Headphones,Online,12,129.00,0.03,1501.56
+A0256,2025-08-25,North,Keyboard,Online,20,79.00,0.14,1358.80
+A0257,2025-12-18,West,Headphones,Online,7,129.00,0.24,686.28
+A0258,2025-05-25,East,Keyboard,Online,7,79.00,0.30,387.10
+A0259,2025-12-25,South,Keyboard,Online,2,79.00,,158.00
+A0260,2025-02-22,West,Keyboard,Online,6,79.00,0.00,474.00
+A0261,2025-06-10,South,Headphones,Online,1,129.00,0.14,110.94
+A0262,2025-04-06,North,Headphones,Online,16,129.00,0.11,1836.96
+A0263,2025-10-30,North,Headphones,Online,28,129.00,0.05,3431.40
+A0264,2025-10-06,East,Office chair,Retail,19,189.00,0.16,3016.44
+A0265,2025-08-19,East,Office chair,Online,10,189.00,0.20,1512.00
+A0266,2025-12-19,North,Office chair,Online,29,189.00,0.11,4878.09
+A0267,2025-04-01,West,Monitor stand,Online,10,59.00,0.18,483.80
+A0268,2025-01-15,West,Keyboard,Online,9,79.00,0.16,597.24
+A0269,2025-11-16,East,Keyboard,Online,13,79.00,0.15,872.95
+A0270,2025-09-19,East,Notebook pack,Retail,28,12.00,0.25,252.00
+A0271,2025-01-25,South,Keyboard,Online,12,79.00,0.26,701.52
+A0272,2025-06-15,North,Monitor stand,Online,25,59.00,0.19,1194.75
+A0273,2025-09-06,East,Notebook pack,Online,9,12.00,0.02,105.84
+A0274,2025-07-17,North,Desk lamp,Retail,10,34.00,0.05,323.00
+A0275,2025-02-08,East,Desk lamp,Online,1,34.00,0.07,31.62
+A0276,2025-02-25,East,Desk lamp,Online,21,34.00,0.01,706.86
+A0277,2025-07-24,South,Notebook pack,Online,20,12.00,0.07,223.20
+A0278,2025-01-16,South,Desk lamp,Online,5,34.00,0.16,142.80
+A0279,2025-10-20,West,Office chair,Online,2,189.00,0.00,378.00
+A0280,2025-09-10,West,Keyboard,Retail,6,79.00,0.17,393.42
+A0281,2025-01-22,North,Monitor stand,Online,8,59.00,0.19,382.32
+A0282,2025-03-16,South,Desk lamp,Online,16,34.00,0.22,424.32
+A0283,2025-10-11,West,Monitor stand,Online,21,59.00,0.06,1164.66
+A0284,2025-10-30,South,Keyboard,Online,25,79.00,0.00,1975.00
+A0285,2025-12-07,West,Keyboard,Online,22,79.00,0.06,1633.72
+A0286,2025-11-30,South,Notebook pack,Retail,25,12.00,0.15,255.00
+A0287,2025-03-12,West,Headphones,Online,23,129.00,0.18,2432.94
+A0288,2025-05-14,East,Notebook pack,Retail,19,12.00,0.06,214.32
+A0289,2025-08-25,East,Notebook pack,Online,9,12.00,0.20,86.40
+A0290,2025-05-23,East,Headphones,Online,10,129.00,0.09,1173.90
+A0291,2025-02-11,North,Headphones,Retail,7,129.00,0.01,893.97
+A0292,2025-09-04,East,Notebook pack,Retail,21,12.00,0.17,209.16
+A0293,2025-10-22,South,Desk lamp,Online,12,34.00,0.21,322.32
+A0294,2025-02-01,North,Headphones,Online,8,129.00,,1032.00
+A0295,2025-10-20,East,Keyboard,Online,8,79.00,0.05,600.40
+A0296,2025-11-02,East,Desk lamp,Online,1,34.00,0.03,32.98
+A0297,2025-05-27,North,Desk lamp,Online,20,34.00,0.28,489.60
+A0298,2025-11-21,East,Desk lamp,Online,10,34.00,0.22,265.20
+A0299,2025-08-06,South,Keyboard,Retail,19,79.00,0.21,1185.79
+A0300,2025-04-25,West,Headphones,Retail,30,129.00,0.01,3831.30
+A0301,2025-08-12,West,Desk lamp,Online,5,34.00,0.21,134.30
+A0302,2025-06-03,South,Headphones,Online,20,129.00,0.12,2270.40
+A0303,2025-04-06,West,Keyboard,Retail,3,79.00,0.25,177.75
+A0304,2025-08-23,West,Desk lamp,Online,12,34.00,0.05,387.60
+A0305,2025-06-26,North,Notebook pack,Online,18,12.00,0.00,216.00
+A0306,2025-11-12,East,Office chair,Online,2,189.00,0.20,302.40
+A0307,2025-06-04,South,Office chair,Online,12,189.00,0.16,1905.12
+A0308,2025-02-20,North,Office chair,Online,4,189.00,0.23,582.12
+A0309,2025-03-05,South,Office chair,Online,18,189.00,0.25,2551.50
+A0310,2025-03-11,South,Office chair,Online,11,189.00,0.25,1559.25
+A0311,2025-08-04,West,Desk lamp,Online,27,34.00,0.22,716.04
+A0312,2025-03-18,East,Notebook pack,Online,21,12.00,0.05,239.40
+A0313,2025-09-16,East,Desk lamp,Online,27,34.00,0.07,853.74
+A0314,2025-08-07,West,Monitor stand,Online,17,59.00,0.25,752.25
+A0315,2025-10-18,West,Desk lamp,Online,27,34.00,0.30,642.60
+A0316,2025-08-08,North,Office chair,Online,19,189.00,0.12,3160.08
+A0317,2025-06-24,North,Desk lamp,Online,17,34.00,0.21,456.62
+A0318,2025-05-11,East,Desk lamp,Online,6,34.00,0.17,169.32
+A0319,2025-02-13,East,Office chair,Online,19,189.00,0.11,3195.99
+A0320,2025-08-25,North,Notebook pack,Online,6,12.00,0.04,69.12
+A0321,2025-03-25,South,Desk lamp,Online,14,34.00,0.16,399.84
+A0322,2025-03-05,West,Headphones,Retail,24,129.00,0.08,2848.32
+A0323,2025-07-13,East,Office chair,Online,13,189.00,0.17,2039.31
+A0324,2025-12-29,North,Notebook pack,Online,5,12.00,0.09,54.60
+A0325,2025-04-17,East,Keyboard,Online,26,79.00,0.09,1869.14
+A0326,2025-01-03,East,Notebook pack,Online,8,12.00,0.02,94.08
+A0327,2025-11-29,South,Monitor stand,Online,14,59.00,0.11,735.14
+A0328,2025-12-03,South,Keyboard,Retail,8,79.00,0.17,524.56
+A0329,2025-11-28,West,Headphones,Online,9,129.00,0.11,1033.29
+A0330,2025-05-13,North,Notebook pack,Online,10,12.00,0.12,105.60
+A0331,2025-04-17,East,Keyboard,Online,16,79.00,0.26,935.36
+A0332,2025-09-06,West,Desk lamp,Retail,9,34.00,0.23,235.62
+A0333,2025-08-07,North,Office chair,Online,16,189.00,0.14,2600.64
+A0334,2025-06-30,West,Monitor stand,Online,17,59.00,0.24,762.28
+A0335,2025-01-29,North,Keyboard,Online,14,79.00,0.03,1072.82
+A0336,2025-06-28,West,Desk lamp,Online,6,34.00,0.20,163.20
+A0337,2025-11-26,West,Keyboard,Online,4,79.00,0.06,297.04
+A0338,2025-11-16,East,Desk lamp,Online,18,34.00,0.06,575.28
+A0339,2025-03-12,West,Monitor stand,Online,28,59.00,0.06,1552.88
+A0340,2025-08-26,North,Headphones,Retail,1,129.00,0.19,104.49
+A0341,2025-11-02,West,Desk lamp,Online,28,34.00,0.13,828.24
+A0342,2025-02-02,South,Office chair,Online,16,189.00,0.10,2721.60
+A0343,2025-12-17,East,Keyboard,Online,23,79.00,0.04,1744.32
+A0344,2025-02-28,East,Office chair,Retail,6,189.00,0.26,839.16
+A0345,2025-03-17,West,Notebook pack,Online,28,12.00,0.07,312.48
+A0346,2025-04-18,North,Desk lamp,Online,2,34.00,0.04,65.28
+A0347,2025-05-07,West,Headphones,Retail,3,129.00,0.19,313.47
+A0348,2025-11-24,East,Monitor stand,Online,20,59.00,0.10,1062.00
+A0349,2025-09-14,South,Desk lamp,Online,23,34.00,0.18,641.24
+A0350,2025-02-02,North,Desk lamp,Online,1,34.00,0.22,26.52
+A0351,2025-08-13,East,Headphones,Online,1,129.00,0.18,105.78
+A0352,2025-10-28,West,Notebook pack,Online,8,12.00,0.15,81.60
+A0353,2025-09-19,East,Headphones,Online,5,129.00,0.30,451.50
+A0354,2025-05-24,North,Headphones,Online,1,129.00,0.02,126.42
+A0355,2025-08-23,North,Office chair,Online,20,189.00,0.22,2948.40
+A0356,2025-06-12,East,Notebook pack,Online,21,12.00,0.11,224.28
+A0357,2025-09-14,East,Desk lamp,Online,23,34.00,0.14,672.52
+A0358,2025-07-13,West,Notebook pack,Online,11,12.00,0.15,112.20
+A0359,2025-05-20,West,Headphones,Online,29,129.00,0.22,2917.98
+A0360,2025-08-09,East,Desk lamp,Online,8,34.00,0.20,217.60
+A0361,2025-05-01,West,Monitor stand,Online,23,59.00,0.27,990.61
+A0362,2025-03-20,North,Headphones,Online,15,129.00,0.29,1373.85
+A0363,2025-12-28,South,Keyboard,Online,13,79.00,0.25,770.25
+A0364,2025-01-01,North,Keyboard,Online,12,79.00,0.08,872.16
+A0365,2025-10-02,North,Office chair,Online,14,189.00,0.00,2646.00
+A0366,2025-09-30,South,Office chair,Online,14,189.00,0.24,2010.96
+A0367,2025-01-04,West,Office chair,Online,7,189.00,0.08,1217.16
+A0368,2025-10-26,North,Monitor stand,Retail,27,59.00,0.14,1369.98
+A0369,2025-10-26,East,Notebook pack,Online,4,12.00,0.15,40.80
+A0370,2025-09-30,South,Notebook pack,Online,15,12.00,0.09,163.80
+A0371,2025-05-15,North,Keyboard,Online,21,79.00,0.10,1493.10
+A0372,2025-05-08,West,Headphones,Retail,22,129.00,0.15,2412.30
+A0373,2025-04-03,West,Headphones,Online,22,129.00,0.17,2355.54
+A0374,2025-10-19,East,Monitor stand,Online,9,59.00,0.18,435.42
+A0375,2025-08-13,South,Headphones,Online,9,129.00,0.06,1091.34
+A0376,2025-06-07,South,Desk lamp,Online,20,34.00,0.14,584.80
+A0377,2025-09-12,North,Headphones,Online,24,129.00,0.28,2229.12
+A0378,2025-08-18,West,Keyboard,Online,20,79.00,0.09,1437.80
+A0379,2025-06-20,South,Notebook pack,Online,7,12.00,0.25,63.00
+A0380,2025-10-22,North,Keyboard,Online,20,79.00,0.27,1153.40
+A0381,2025-04-02,West,Office chair,Online,14,189.00,0.15,2249.10
+A0382,2025-04-23,West,Office chair,Online,24,189.00,,4536.00
+A0383,2025-03-09,East,Office chair,Online,10,189.00,0.02,1852.20
+A0384,2025-01-16,East,Headphones,Online,13,129.00,0.29,1190.67
+A0385,2025-07-11,West,Notebook pack,Online,29,12.00,0.17,288.84
+A0386,2025-12-19,South,Notebook pack,Online,8,12.00,0.27,70.08
+A0387,2025-11-07,North,Monitor stand,Online,22,59.00,0.15,1103.30
+A0388,2025-01-27,West,Office chair,Retail,18,189.00,0.12,2993.76
+A0389,2025-05-16,North,Keyboard,Online,14,79.00,0.07,1028.58
+A0390,2025-03-21,East,Keyboard,Online,7,79.00,0.28,398.16
+A0391,2025-02-18,North,Monitor stand,Online,12,59.00,0.12,623.04
+A0392,2025-05-08,South,Headphones,Online,16,129.00,0.16,1733.76
+A0393,2025-08-09,East,Desk lamp,Online,25,34.00,0.28,612.00
+A0394,2025-11-04,South,Monitor stand,Retail,16,59.00,0.10,849.60
+A0395,2025-05-29,South,Keyboard,Online,8,79.00,0.09,575.12
+A0396,2025-10-13,North,Office chair,Online,6,189.00,0.27,827.82
+A0397,2025-03-31,West,Notebook pack,Retail,9,12.00,0.12,95.04
+A0398,2025-01-31,West,Monitor stand,Online,4,59.00,0.09,214.76
+A0399,2025-08-29,West,Keyboard,Online,22,79.00,0.29,1233.98
+A0400,2025-03-03,South,Desk lamp,Online,17,34.00,0.13,502.86
+A0401,2025-12-21,North,Headphones,Online,21,129.00,0.02,2654.82
+A0402,2025-08-28,West,Keyboard,Retail,13,79.00,0.19,831.87
+A0403,2025-04-07,West,Desk lamp,Online,11,34.00,0.23,287.98
+A0404,2025-04-20,West,Office chair,Online,15,189.00,0.06,2664.90
+A0405,2025-04-21,North,Desk lamp,Online,2,34.00,0.22,53.04
+A0406,2025-10-24,East,Monitor stand,Retail,6,59.00,0.08,325.68
+A0407,2025-02-14,South,Keyboard,Online,13,79.00,0.18,842.14
+A0408,2025-04-01,North,Notebook pack,Online,18,12.00,0.02,211.68
+A0409,2025-11-20,North,Monitor stand,Retail,11,59.00,0.23,499.73
+A0410,2025-04-12,South,Keyboard,Retail,7,79.00,0.18,453.46
+A0411,2025-04-30,South,Monitor stand,Retail,10,59.00,0.22,460.20
+A0412,2025-05-08,North,Headphones,Online,1,129.00,0.02,126.42
+A0413,2025-01-29,West,Notebook pack,Online,24,12.00,0.02,282.24
+A0414,2025-03-06,North,Monitor stand,Online,19,59.00,0.10,1008.90
+A0415,2025-01-22,West,Monitor stand,Online,25,59.00,0.01,1460.25
+A0416,2025-09-09,West,Keyboard,Retail,22,79.00,0.12,1529.44
+A0417,2025-01-10,West,Monitor stand,Online,16,59.00,0.05,896.80
+A0418,2025-08-02,North,Keyboard,Online,4,79.00,0.22,246.48
+A0419,2025-09-29,East,Monitor stand,Online,17,59.00,0.27,732.19
+A0420,2025-01-27,South,Headphones,Retail,13,129.00,0.23,1291.29
+A0421,2025-01-27,South,Monitor stand,Online,17,59.00,0.15,852.55
+A0422,2025-12-03,South,Keyboard,Retail,3,79.00,0.29,168.27
+A0423,2025-06-21,North,Monitor stand,Online,2,59.00,0.16,99.12
+A0424,2025-08-24,East,Office chair,Online,27,189.00,0.20,4082.40
+A0425,2025-07-03,South,Monitor stand,Online,3,59.00,0.16,148.68
+A0426,2025-07-29,East,Keyboard,Online,28,79.00,0.05,2101.40
+A0427,2025-05-05,West,Notebook pack,Online,14,12.00,0.19,136.08
+A0428,2025-05-26,South,Headphones,Online,5,129.00,0.18,528.90
+A0429,2025-09-15,South,Keyboard,Online,12,79.00,,948.00
+A0430,2025-07-03,East,Desk lamp,Online,10,34.00,0.02,333.20
+A0431,2025-06-24,East,Keyboard,Online,11,79.00,,869.00
+A0432,2025-11-26,South,Notebook pack,Online,20,12.00,0.19,194.40
+A0433,2025-03-23,West,Keyboard,Online,21,79.00,0.21,1310.61
+A0434,2025-01-23,South,Headphones,Online,7,129.00,0.25,677.25
+A0435,2025-03-09,South,Desk lamp,Retail,17,34.00,0.25,433.50
+A0436,2025-08-02,West,Notebook pack,Online,10,12.00,0.09,109.20
+A0437,2025-01-08,West,Office chair,Online,21,189.00,0.09,3611.79
+A0438,2025-10-18,South,Monitor stand,Online,13,59.00,0.19,621.27
+A0439,2025-05-18,West,Keyboard,Online,18,79.00,0.12,1251.36
+A0440,2025-12-13,South,Office chair,Online,18,189.00,0.02,3333.96
+A0441,2025-03-16,North,Notebook pack,Online,19,12.00,0.09,207.48
+A0442,2025-05-20,North,Monitor stand,Online,7,59.00,0.16,346.92
+A0443,2025-11-23,West,Office chair,Online,30,189.00,0.18,4649.40
+A0444,2025-07-06,East,Notebook pack,Online,24,12.00,0.17,239.04
+A0445,2025-10-06,North,Keyboard,Online,14,79.00,0.21,873.74
+A0446,2025-06-20,North,Keyboard,Online,6,79.00,0.20,379.20
+A0447,2025-02-08,West,Monitor stand,Retail,14,59.00,0.29,586.46
+A0448,2025-07-26,North,Monitor stand,Retail,12,59.00,0.25,531.00
+A0449,2025-04-20,North,Desk lamp,Online,16,34.00,0.27,397.12
+A0450,2025-12-29,East,Headphones,Online,5,129.00,0.19,522.45
+A0451,2025-12-01,West,Desk lamp,Retail,1,34.00,0.13,29.58
+A0452,2025-07-14,South,Monitor stand,Online,17,59.00,0.10,902.70
+A0453,2025-04-16,North,Desk lamp,Online,1,34.00,0.05,32.30
+A0454,2025-08-31,West,Notebook pack,Online,25,12.00,0.29,213.00
+A0455,2025-08-09,East,Monitor stand,Online,27,59.00,0.26,1178.82
+A0456,2025-07-20,West,Notebook pack,Online,2,12.00,0.21,18.96
+A0457,2025-08-15,East,Notebook pack,Online,4,12.00,0.18,39.36
+A0458,2025-06-24,North,Office chair,Online,18,189.00,0.04,3265.92
+A0459,2025-07-17,East,Notebook pack,Online,5,12.00,0.06,56.40
+A0460,2025-02-08,South,Office chair,Online,6,189.00,0.20,907.20
+A0461,2025-11-23,East,Monitor stand,Online,32,59.00,0.14,1623.68
+A0462,2025-07-20,West,Headphones,Online,16,129.00,0.04,1981.44
+A0463,2025-10-14,South,Desk lamp,Online,10,34.00,0.03,329.80
+A0464,2025-06-09,East,Monitor stand,Online,20,59.00,0.27,861.40
+A0465,2025-08-19,South,Notebook pack,Online,7,12.00,0.17,69.72
+A0466,2025-04-17,West,Monitor stand,Online,9,59.00,0.09,483.21
+A0467,2025-06-19,North,Keyboard,Online,8,79.00,0.04,606.72
+A0468,2025-10-24,North,Headphones,Online,19,129.00,0.11,2181.39
+A0469,2025-04-30,West,Office chair,Online,20,189.00,0.25,2835.00
+A0470,2025-11-20,North,Office chair,Online,22,189.00,0.25,3118.50
+A0471,2025-03-18,East,Notebook pack,Retail,6,12.00,0.11,64.08
+A0472,2025-01-09,East,Headphones,Online,1,129.00,0.23,99.33
+A0473,2025-05-12,East,Office chair,Online,4,189.00,0.10,680.40
+A0474,2025-09-20,West,Notebook pack,Online,11,12.00,0.05,125.40
+A0475,2025-10-24,East,Headphones,Online,25,129.00,0.16,2709.00
+A0476,2025-11-27,West,Headphones,Online,31,129.00,0.09,3639.09
+A0477,2025-02-22,East,Keyboard,Retail,21,79.00,0.08,1526.28
+A0478,2025-08-13,East,Desk lamp,Online,27,34.00,0.06,862.92
+A0479,2025-04-14,West,Office chair,Online,28,189.00,0.02,5186.16
+A0480,2025-10-01,West,Office chair,Online,5,189.00,0.21,746.55
+A0481,2025-03-22,South,Keyboard,Online,19,79.00,0.08,1380.92
+A0482,2025-05-28,North,Monitor stand,Online,10,59.00,0.17,489.70
+A0483,2025-06-23,West,Desk lamp,Online,16,34.00,0.29,386.24
+A0484,2025-11-27,South,Headphones,Online,26,129.00,0.18,2750.28
+A0485,2025-02-02,West,Desk lamp,Online,25,34.00,0.16,714.00
+A0486,2025-11-28,East,Office chair,Online,7,189.00,0.13,1151.01
+A0487,2025-06-28,West,Headphones,Online,24,129.00,0.13,2693.52
+A0488,2025-08-25,North,Headphones,Online,20,129.00,0.21,2038.20
+A0489,2025-10-02,East,Desk lamp,Online,5,34.00,0.28,122.40
+A0490,2025-07-31,South,Monitor stand,Online,6,59.00,0.17,293.82
+A0491,2025-08-20,North,Office chair,Online,10,189.00,0.30,1323.00
+A0492,2025-07-29,North,Keyboard,Online,14,79.00,0.29,785.26
+A0493,2025-11-19,West,Desk lamp,Online,20,34.00,0.14,584.80
+A0494,2025-03-17,East,Monitor stand,Online,22,59.00,0.16,1090.32
+A0495,2025-01-04,West,Office chair,Online,25,189.00,0.08,4347.00
+A0496,2025-10-17,South,Monitor stand,Online,14,59.00,0.04,792.96
+A0497,2025-11-30,West,Notebook pack,Online,28,12.00,0.08,309.12
+A0498,2025-11-12,South,Office chair,Online,8,189.00,0.11,1345.68
+A0499,2025-08-17,North,Notebook pack,Online,27,12.00,0.15,275.40
+A0500,2025-03-13,South,Monitor stand,Retail,11,59.00,0.27,473.77
+A0501,2025-06-22,East,Headphones,Retail,7,129.00,0.25,677.25
+A0502,2025-06-15,West,Keyboard,Online,6,79.00,0.13,412.38
+A0503,2025-01-21,West,Keyboard,Online,9,79.00,0.17,590.13
+A0504,2025-06-06,North,Notebook pack,Online,15,12.00,0.05,171.00
+A0505,2025-03-01,East,Monitor stand,Online,12,59.00,0.15,601.80
+A0506,2025-08-07,West,Desk lamp,Online,10,34.00,0.12,299.20
+A0507,2025-05-29,North,Keyboard,Online,10,79.00,0.15,671.50
+A0508,2025-02-05,North,Headphones,Retail,2,129.00,0.17,214.14
+A0509,2025-10-30,North,Keyboard,Retail,9,79.00,0.01,703.89
+A0510,2025-02-08,West,Notebook pack,Online,8,12.00,0.03,93.12
+A0511,2025-06-06,North,Notebook pack,Online,12,12.00,0.11,128.16
+A0512,2025-07-02,North,Monitor stand,Online,1,59.00,0.22,46.02
+A0513,2025-07-23,West,Monitor stand,Online,16,59.00,0.07,877.92
+A0514,2025-01-13,North,Notebook pack,Online,1,12.00,0.12,10.56
+A0515,2025-04-08,West,Office chair,Online,3,189.00,0.20,453.60
+A0516,2025-10-16,North,Office chair,Retail,4,189.00,0.21,597.24
+A0517,2025-08-08,North,Office chair,Online,18,189.00,0.23,2619.54
+A0518,2025-08-23,South,Monitor stand,Online,1,59.00,0.20,47.20
+A0519,2025-06-05,South,Keyboard,Online,15,79.00,0.27,865.05
+A0520,2025-10-24,South,Monitor stand,Online,17,59.00,0.02,982.94
+A0521,2025-01-12,West,Office chair,Online,19,189.00,0.25,2693.25
+A0522,2025-09-18,North,Desk lamp,Online,11,34.00,0.27,273.02
+A0523,2025-12-17,East,Monitor stand,Online,22,59.00,0.16,1090.32
+A0524,2025-08-29,South,Office chair,Online,16,189.00,0.21,2388.96
+A0525,2025-05-28,North,Desk lamp,Online,6,34.00,0.25,153.00
+A0526,2025-07-23,North,Keyboard,Retail,22,79.00,0.29,1233.98
+A0527,2025-08-11,West,Notebook pack,Online,7,12.00,0.30,58.80
+A0528,2025-07-20,North,Monitor stand,Online,14,59.00,0.08,759.92
+A0529,2025-03-11,South,Desk lamp,Online,9,34.00,0.26,226.44
+A0530,2025-11-18,East,Keyboard,Online,10,79.00,0.12,695.20
+A0531,2025-02-26,West,Headphones,Online,15,129.00,,1935.00
+A0532,2025-04-02,North,Desk lamp,Online,19,34.00,0.01,639.54
+A0533,2025-02-20,East,Office chair,Online,3,189.00,0.17,470.61
+A0534,2025-10-31,South,Monitor stand,Online,16,59.00,0.22,736.32
+A0535,2025-10-06,East,Keyboard,Online,6,79.00,0.19,383.94
+A0536,2025-06-28,East,Monitor stand,Online,28,59.00,0.28,1189.44
+A0537,2025-07-31,West,Notebook pack,Online,9,12.00,0.09,98.28
+A0538,2025-08-28,West,Headphones,Retail,11,129.00,0.14,1220.34
+A0539,2025-07-03,East,Keyboard,Online,26,79.00,0.23,1581.58
+A0540,2025-03-22,North,Office chair,Online,16,189.00,0.25,2268.00
+A0541,2025-10-30,South,Desk lamp,Online,17,34.00,0.09,525.98
+A0542,2025-09-09,South,Headphones,Online,5,129.00,0.28,464.40
+A0543,2025-10-21,East,Office chair,Retail,24,189.00,0.15,3855.60
+A0544,2025-09-28,West,Keyboard,Online,3,79.00,0.13,206.19
+A0545,2025-10-25,South,Desk lamp,Retail,13,34.00,0.06,415.48
+A0546,2025-11-28,North,Desk lamp,Online,25,34.00,0.27,620.50
+A0547,2025-08-25,East,Notebook pack,Retail,3,12.00,0.13,31.32
+A0548,2025-09-13,North,Keyboard,Online,24,79.00,0.12,1668.48
+A0549,2025-03-27,East,Monitor stand,Online,22,59.00,0.21,1025.42
+A0550,2025-07-09,West,Desk lamp,Online,25,34.00,0.14,731.00
+A0551,2025-04-07,North,Headphones,Retail,12,129.00,0.19,1253.88
+A0552,2025-02-14,South,Monitor stand,Online,8,59.00,0.02,462.56
+A0553,2025-04-13,West,Office chair,Online,12,189.00,0.21,1791.72
+A0554,2025-11-06,East,Desk lamp,Retail,33,34.00,0.07,1043.46
+A0555,2025-08-24,West,Notebook pack,Online,27,12.00,0.08,298.08
+A0556,2025-02-11,West,Keyboard,Online,21,79.00,,1659.00
+A0557,2025-04-01,South,Desk lamp,Online,16,34.00,0.26,402.56
+A0558,2025-09-20,East,Office chair,Online,25,189.00,0.19,3827.25
+A0559,2025-04-14,South,Notebook pack,Online,3,12.00,0.09,32.76
+A0560,2025-05-14,West,Keyboard,Retail,24,79.00,0.01,1877.04
+A0561,2025-03-03,East,Notebook pack,Online,1,12.00,0.09,10.92
+A0562,2025-05-04,East,Headphones,Online,16,129.00,0.24,1568.64
+A0563,2025-07-04,South,Notebook pack,Online,3,12.00,0.11,32.04
+A0564,2025-06-08,West,Headphones,Online,19,129.00,0.08,2254.92
+A0565,2025-02-25,West,Desk lamp,Online,27,34.00,0.06,862.92
+A0566,2025-03-22,East,Desk lamp,Online,5,34.00,0.29,120.70
+A0567,2025-07-28,West,Keyboard,Online,33,79.00,0.06,2450.58
+A0568,2025-06-07,East,Notebook pack,Online,9,12.00,0.16,90.72
+A0569,2025-11-01,East,Monitor stand,Online,15,59.00,0.15,752.25
+A0570,2025-05-22,West,Desk lamp,Online,7,34.00,0.25,178.50
+A0571,2025-09-03,West,Monitor stand,Online,5,59.00,0.17,244.85
+A0572,2025-04-07,South,Headphones,Online,17,129.00,0.13,1907.91
+A0573,2025-10-23,West,Headphones,Online,4,129.00,0.04,495.36
+A0574,2025-06-10,South,Headphones,Online,21,129.00,0.07,2519.37
+A0575,2025-06-12,South,Office chair,Retail,11,189.00,0.09,1891.89
+A0576,2025-12-22,South,Notebook pack,Online,18,12.00,0.08,198.72
+A0577,2025-06-19,North,Office chair,Retail,13,189.00,0.29,1744.47
+A0578,2025-04-11,West,Headphones,Online,7,129.00,0.09,821.73
+A0579,2025-05-25,South,Desk lamp,Online,11,34.00,0.12,329.12
+A0580,2025-09-30,East,Keyboard,Online,23,79.00,0.27,1326.41
+A0581,2025-05-13,West,Monitor stand,Online,15,59.00,0.26,654.90
+A0582,2025-07-28,North,Monitor stand,Online,17,59.00,0.24,762.28
+A0583,2025-09-05,North,Notebook pack,Online,13,12.00,0.11,138.84
+A0584,2025-04-14,East,Office chair,Online,13,189.00,0.12,2162.16
+A0585,2025-11-13,South,Headphones,Online,4,129.00,0.04,495.36
+A0586,2025-10-01,South,Office chair,Online,7,189.00,0.22,1031.94
+A0587,2025-05-11,North,Headphones,Online,21,129.00,0.01,2681.91
+A0588,2025-11-11,West,Notebook pack,Retail,17,12.00,0.02,199.92
+A0589,2025-05-13,West,Office chair,Online,14,189.00,0.13,2302.02
+A0590,2025-08-05,North,Desk lamp,Online,24,34.00,,816.00
+A0591,2025-03-25,South,Notebook pack,Online,17,12.00,0.13,177.48
+A0592,2025-11-20,South,Monitor stand,Online,18,59.00,0.24,807.12
+A0593,2025-07-25,North,Desk lamp,Online,20,34.00,,680.00
+A0594,2025-09-20,West,Keyboard,Online,30,79.00,0.22,1848.60
+A0595,2025-12-17,South,Keyboard,Retail,2,79.00,0.02,154.84
+A0596,2025-10-12,South,Headphones,Online,12,129.00,0.02,1517.04
+A0597,2025-01-24,South,Notebook pack,Retail,12,12.00,0.29,102.24
+A0598,2025-03-21,South,Notebook pack,Online,3,12.00,0.29,25.56
+A0599,2025-01-06,East,Headphones,Retail,6,129.00,0.28,557.28
+A0600,2025-07-22,West,Desk lamp,Online,25,34.00,0.28,612.00
+A0601,2025-11-28,West,Keyboard,Online,6,79.00,0.21,374.46
+A0602,2025-05-16,North,Notebook pack,Retail,24,12.00,0.14,247.68
+A0603,2025-03-15,North,Desk lamp,Online,6,34.00,0.13,177.48
+A0604,2025-06-20,East,Headphones,Retail,24,129.00,0.06,2910.24
+A0605,2025-10-03,South,Keyboard,Online,22,79.00,0.24,1320.88
+A0606,2025-03-18,South,Notebook pack,Online,14,12.00,0.06,157.92
+A0607,2025-10-31,North,Monitor stand,Online,14,59.00,0.16,693.84
+A0608,2025-11-11,East,Keyboard,Online,5,79.00,,395.00
+A0609,2025-10-12,West,Desk lamp,Online,6,34.00,0.15,173.40
+A0610,2025-02-05,East,Headphones,Online,21,129.00,0.16,2275.56
+A0611,2025-06-23,North,Keyboard,Online,7,79.00,,553.00
+A0612,2025-06-17,North,Notebook pack,Retail,5,12.00,0.22,46.80
+A0613,2025-10-26,West,Desk lamp,Retail,3,34.00,0.21,80.58
+A0614,2025-05-17,East,Desk lamp,Online,1,34.00,0.18,27.88
+A0615,2025-10-17,East,Monitor stand,Retail,32,59.00,0.16,1585.92
+A0616,2025-02-20,North,Headphones,Online,15,129.00,0.19,1567.35
+A0617,2025-11-16,East,Headphones,Online,20,129.00,0.12,2270.40
+A0618,2025-01-07,West,Notebook pack,Online,21,12.00,0.19,204.12
+A0619,2025-12-10,East,Office chair,Online,1,189.00,0.01,187.11
+A0620,2025-01-10,West,Office chair,Online,15,189.00,0.04,2721.60
+A0621,2025-04-26,North,Desk lamp,Retail,6,34.00,0.10,183.60
+A0622,2025-04-07,West,Desk lamp,Online,27,34.00,0.29,651.78
+A0623,2025-06-27,West,Desk lamp,Retail,1,34.00,0.10,30.60
+A0624,2025-04-28,East,Keyboard,Online,10,79.00,0.11,703.10
+A0625,2025-04-19,East,Keyboard,Online,18,79.00,0.06,1336.68
+A0626,2025-10-28,East,Headphones,Online,3,129.00,0.28,278.64
+A0627,2025-01-21,North,Desk lamp,Retail,16,34.00,0.02,533.12
+A0628,2025-02-12,West,Monitor stand,Online,6,59.00,0.10,318.60
+A0629,2025-11-25,East,Notebook pack,Online,23,12.00,0.21,218.04
+A0630,2025-08-08,West,Headphones,Online,30,129.00,0.05,3676.50
+A0631,2025-08-04,North,Office chair,Online,6,189.00,0.16,952.56
+A0632,2025-04-07,North,Office chair,Online,5,189.00,0.03,916.65
+A0633,2025-09-23,South,Monitor stand,Retail,4,59.00,0.06,221.84
+A0634,2025-12-18,North,Notebook pack,Online,25,12.00,0.03,291.00
+A0635,2025-06-20,South,Notebook pack,Online,4,12.00,0.11,42.72
+A0636,2025-01-25,West,Desk lamp,Online,24,34.00,0.02,799.68
+A0637,2025-05-16,East,Notebook pack,Online,10,12.00,0.05,114.00
+A0638,2025-08-17,South,Headphones,Online,18,129.00,0.24,1764.72
+A0639,2025-03-14,South,Monitor stand,Online,12,59.00,0.21,559.32
+A0640,2025-08-17,South,Headphones,Online,4,129.00,0.01,510.84
+A0641,2025-07-20,West,Keyboard,Retail,19,79.00,0.27,1095.73
+A0642,2025-07-29,South,Office chair,Online,18,189.00,0.11,3027.78
+A0643,2025-11-03,North,Monitor stand,Online,7,59.00,0.13,359.31
+A0644,2025-07-24,North,Notebook pack,Retail,6,12.00,0.08,66.24
+A0645,2025-09-21,West,Office chair,Online,35,189.00,0.25,4961.25
+A0646,2025-09-02,East,Office chair,Online,23,189.00,0.29,3086.37
+A0647,2025-06-16,East,Notebook pack,Online,9,12.00,0.05,102.60
+A0648,2025-05-18,West,Headphones,Online,26,129.00,0.12,2951.52
+A0649,2025-12-14,West,Office chair,Retail,1,189.00,0.01,187.11
+A0650,2025-07-28,East,Office chair,Online,28,189.00,0.04,5080.32
+A0651,2025-04-27,North,Desk lamp,Online,21,34.00,0.22,556.92
+A0652,2025-10-02,West,Notebook pack,Online,27,12.00,0.29,230.04
+A0653,2025-09-25,East,Notebook pack,Online,20,12.00,0.21,189.60
+A0654,2025-03-07,West,Office chair,Online,24,189.00,0.06,4263.84
+A0655,2025-08-29,East,Desk lamp,Online,26,34.00,0.11,786.76
+A0656,2025-11-16,West,Keyboard,Online,38,79.00,0.16,2521.68
+A0657,2025-12-31,West,Notebook pack,Online,28,12.00,0.09,305.76
+A0658,2025-09-22,North,Keyboard,Online,9,79.00,0.17,590.13
+A0659,2025-10-22,West,Notebook pack,Online,1,12.00,0.28,8.64
+A0660,2025-02-19,North,Desk lamp,Online,10,34.00,0.02,333.20
+A0661,2025-09-12,West,Office chair,Online,6,189.00,0.07,1054.62
+A0662,2025-07-15,South,Keyboard,Online,19,79.00,0.19,1215.81
+A0663,2025-03-17,East,Office chair,Retail,23,189.00,0.30,3042.90
+A0664,2025-01-30,West,Headphones,Online,21,129.00,0.25,2031.75
+A0665,2025-02-07,South,Headphones,Online,4,129.00,0.14,443.76
+A0666,2025-11-26,East,Monitor stand,Online,30,59.00,0.13,1539.90
+A0667,2025-07-18,North,Desk lamp,Online,6,34.00,0.22,159.12
+A0668,2025-10-03,East,Notebook pack,Online,22,12.00,0.24,200.64
+A0669,2025-01-29,West,Notebook pack,Online,15,12.00,0.23,138.60
+A0670,2025-09-01,North,Desk lamp,Online,3,34.00,0.07,94.86
+A0671,2025-11-09,North,Desk lamp,Online,14,34.00,0.29,337.96
+A0672,2025-05-21,West,Monitor stand,Online,12,59.00,0.22,552.24
+A0673,2025-07-30,East,Keyboard,Online,28,79.00,0.22,1725.36
+A0674,2025-02-08,South,Notebook pack,Retail,1,12.00,0.09,10.92
+A0675,2025-01-02,East,Headphones,Online,20,129.00,0.24,1960.80
+A0676,2025-03-27,North,Keyboard,Online,7,79.00,0.24,420.28
+A0677,2025-09-28,East,Notebook pack,Online,11,12.00,0.29,93.72
+A0678,2025-01-11,South,Monitor stand,Online,8,59.00,0.14,405.92
+A0679,2025-07-14,West,Keyboard,Online,19,79.00,0.04,1440.96
+A0680,2025-03-20,North,Notebook pack,Online,16,12.00,0.14,165.12
+A0681,2025-01-22,West,Desk lamp,Online,14,34.00,0.20,380.80
+A0682,2025-03-04,North,Office chair,Online,8,189.00,0.12,1330.56
+A0683,2025-01-02,North,Keyboard,Retail,14,79.00,0.05,1050.70
+A0684,2025-02-19,West,Headphones,Retail,8,129.00,0.17,856.56
+A0685,2025-03-03,South,Notebook pack,Online,9,12.00,0.19,87.48
+A0686,2025-09-11,South,Office chair,Retail,7,189.00,0.06,1243.62
+A0687,2025-07-22,East,Desk lamp,Online,5,34.00,0.28,122.40
+A0688,2025-05-17,West,Keyboard,Online,30,79.00,0.14,2038.20
+A0689,2025-11-28,East,Desk lamp,Online,10,34.00,0.07,316.20
+A0690,2025-12-19,North,Notebook pack,Online,29,12.00,0.28,250.56
+A0691,2025-12-01,South,Desk lamp,Retail,3,34.00,0.29,72.42
+A0692,2025-10-15,East,Notebook pack,Online,5,12.00,0.20,48.00
+A0693,2025-10-10,West,Notebook pack,Online,17,12.00,0.08,187.68
+A0694,2025-05-23,East,Keyboard,Retail,7,79.00,0.11,492.17
+A0695,2025-11-25,South,Desk lamp,Retail,16,34.00,0.17,451.52
+A0696,2025-01-05,West,Headphones,Online,5,129.00,0.10,580.50
+A0697,2025-12-27,North,Office chair,Online,13,189.00,0.23,1891.89
+A0698,2025-05-30,North,Monitor stand,Online,16,59.00,0.10,849.60
+A0699,2025-10-30,North,Keyboard,Online,19,79.00,0.27,1095.73
+A0700,2025-07-15,North,Keyboard,Online,13,79.00,0.15,872.95
+A0701,2025-10-14,South,Monitor stand,Online,18,59.00,0.14,913.32
+A0702,2025-11-17,East,Notebook pack,Online,26,12.00,0.07,290.16
+A0703,2025-09-29,North,Monitor stand,Online,5,59.00,,295.00
+A0704,2025-01-25,West,Headphones,Retail,16,129.00,0.10,1857.60
+A0705,2025-09-30,South,Desk lamp,Retail,14,34.00,0.13,414.12
+A0706,2025-01-19,East,Headphones,Online,1,129.00,0.18,105.78
+A0707,2025-12-29,East,Notebook pack,Online,6,12.00,0.08,66.24
+A0708,2025-12-18,West,Desk lamp,Online,17,34.00,0.26,427.72
+A0709,2025-08-22,North,Notebook pack,Online,18,12.00,0.06,203.04
+A0710,2025-07-14,East,Monitor stand,Retail,12,59.00,0.03,686.76
+A0711,2025-11-06,North,Keyboard,Online,7,79.00,0.25,414.75
+A0712,2025-09-11,South,Desk lamp,Online,2,34.00,0.24,51.68
+A0713,2025-08-24,West,Desk lamp,Online,8,34.00,0.22,212.16
+A0714,2025-09-07,East,Desk lamp,Online,14,34.00,0.07,442.68
+A0715,2025-04-04,East,Keyboard,Online,7,79.00,0.23,425.81
+A0716,2025-11-04,East,Notebook pack,Online,31,12.00,0.24,282.72
+A0717,2025-04-15,East,Notebook pack,Online,20,12.00,0.18,196.80
+A0718,2025-05-07,South,Desk lamp,Online,6,34.00,0.10,183.60
+A0719,2025-04-07,East,Office chair,Online,12,189.00,0.20,1814.40
+A0720,2025-09-14,East,Office chair,Online,17,189.00,0.04,3084.48
+A0721,2025-08-29,East,Keyboard,Online,17,79.00,0.27,980.39
+A0722,2025-01-19,North,Desk lamp,Online,1,34.00,0.07,31.62
+A0723,2025-06-17,South,Headphones,Online,14,129.00,0.07,1679.58
+A0724,2025-04-22,East,Office chair,Online,2,189.00,0.19,306.18
+A0725,2025-08-28,North,Office chair,Online,24,189.00,0.20,3628.80
+A0726,2025-06-08,East,Keyboard,Online,21,79.00,0.12,1459.92
+A0727,2025-08-17,North,Keyboard,Online,8,79.00,0.13,549.84
+A0728,2025-04-08,West,Office chair,Online,22,189.00,,4158.00
+A0729,2025-08-11,North,Office chair,Retail,24,189.00,0.23,3492.72
+A0730,2025-04-17,West,Notebook pack,Online,9,12.00,0.09,98.28
+A0731,2025-07-14,North,Monitor stand,Online,6,59.00,0.04,339.84
+A0732,2025-12-12,South,Keyboard,Online,16,79.00,0.25,948.00
+A0733,2025-08-12,West,Monitor stand,Online,32,59.00,0.17,1567.04
+A0734,2025-11-09,West,Monitor stand,Online,1,59.00,0.04,56.64
+A0735,2025-05-19,North,Notebook pack,Online,15,12.00,0.29,127.80
+A0736,2025-08-08,East,Desk lamp,Retail,24,34.00,0.24,620.16
+A0737,2025-09-10,East,Headphones,Online,3,129.00,0.16,325.08
+A0738,2025-04-24,West,Keyboard,Online,27,79.00,0.11,1898.37
+A0739,2025-03-14,West,Notebook pack,Online,25,12.00,0.06,282.00
+A0740,2025-02-02,West,Office chair,Online,13,189.00,0.03,2383.29
+A0741,2025-06-28,East,Headphones,Retail,4,129.00,0.29,366.36
+A0742,2025-09-02,West,Desk lamp,Online,31,34.00,0.20,843.20
+A0743,2025-04-23,East,Notebook pack,Online,26,12.00,0.18,255.84
+A0744,2025-03-29,North,Notebook pack,Online,20,12.00,0.27,175.20
+A0745,2025-11-09,West,Headphones,Online,23,129.00,0.23,2284.59
+A0746,2025-10-26,South,Notebook pack,Online,17,12.00,0.11,181.56
+A0747,2025-03-07,South,Headphones,Online,14,129.00,0.01,1787.94
+A0748,2025-07-28,West,Monitor stand,Online,8,59.00,,472.00
+A0749,2025-05-19,South,Monitor stand,Online,3,59.00,0.14,152.22
+A0750,2025-06-22,West,Office chair,Online,8,189.00,0.17,1254.96
+A0751,2025-04-10,East,Notebook pack,Online,4,12.00,0.00,48.00
+A0752,2025-10-11,West,Desk lamp,Online,25,34.00,0.05,807.50
+A0753,2025-04-19,West,Office chair,Online,27,189.00,0.22,3980.34
+A0754,2025-03-11,North,Notebook pack,Online,3,12.00,0.14,30.96
+A0755,2025-08-03,North,Desk lamp,Online,5,34.00,0.22,132.60
+A0756,2025-03-13,East,Notebook pack,Online,17,12.00,0.07,189.72
+A0757,2025-01-26,North,Notebook pack,Online,18,12.00,0.25,162.00
+A0758,2025-05-06,West,Headphones,Online,8,129.00,0.21,815.28
+A0759,2025-02-25,East,Desk lamp,Online,3,34.00,0.10,91.80
+A0760,2025-09-29,South,Office chair,Online,5,189.00,0.11,841.05
+A0761,2025-09-06,South,Headphones,Online,13,129.00,0.03,1626.69
+A0762,2025-09-13,North,Monitor stand,Online,5,59.00,0.26,218.30
+A0763,2025-12-04,South,Notebook pack,Online,20,12.00,0.23,184.80
+A0764,2025-07-09,East,Desk lamp,Online,13,34.00,0.07,411.06
+A0765,2025-04-02,East,Monitor stand,Online,6,59.00,0.30,247.80
+A0766,2025-01-28,West,Desk lamp,Online,10,34.00,0.15,289.00
+A0767,2025-11-19,East,Headphones,Online,32,129.00,0.23,3178.56
+A0768,2025-02-27,North,Keyboard,Online,13,79.00,0.12,903.76
+A0769,2025-02-18,North,Notebook pack,Online,8,12.00,0.15,81.60
+A0770,2025-12-18,North,Notebook pack,Online,17,12.00,0.00,204.00
+A0771,2025-01-25,West,Keyboard,Online,24,79.00,0.15,1611.60
+A0772,2025-09-05,North,Monitor stand,Online,24,59.00,0.10,1274.40
+A0773,2025-06-25,North,Keyboard,Online,24,79.00,0.15,1611.60
+A0774,2025-10-28,East,Headphones,Online,21,129.00,0.29,1923.39
+A0775,2025-04-03,North,Desk lamp,Online,16,34.00,0.24,413.44
+A0776,2025-04-12,East,Monitor stand,Online,18,59.00,0.10,955.80
+A0777,2025-11-07,South,Headphones,Online,17,129.00,0.03,2127.21
+A0778,2025-02-11,North,Notebook pack,Retail,21,12.00,0.27,183.96
+A0779,2025-04-26,North,Desk lamp,Online,6,34.00,0.28,146.88
+A0780,2025-06-06,South,Desk lamp,Online,4,34.00,0.18,111.52
+A0781,2025-07-17,South,Desk lamp,Online,13,34.00,0.27,322.66
+A0782,2025-12-21,North,Office chair,Online,30,189.00,0.17,4706.10
+A0783,2025-11-02,East,Desk lamp,Online,3,34.00,0.00,102.00
+A0784,2025-08-24,West,Desk lamp,Online,31,34.00,0.24,801.04
+A0785,2025-07-21,East,Headphones,Online,12,129.00,,1548.00
+A0786,2025-08-28,North,Keyboard,Online,27,79.00,0.14,1834.38
+A0787,2025-04-15,South,Office chair,Online,7,189.00,0.26,979.02
+A0788,2025-04-15,West,Monitor stand,Online,15,59.00,0.03,858.45
+A0789,2025-10-26,North,Desk lamp,Online,11,34.00,0.16,314.16
+A0790,2025-03-27,South,Monitor stand,Online,19,59.00,0.07,1042.53
+A0791,2025-01-03,East,Headphones,Online,9,129.00,0.25,870.75
+A0792,2025-07-15,North,Desk lamp,Online,4,34.00,0.27,99.28
+A0793,2025-04-03,West,Monitor stand,Online,13,59.00,0.05,728.65
+A0794,2025-07-22,West,Office chair,Online,22,189.00,0.20,3326.40
+A0795,2025-04-26,West,Monitor stand,Online,22,59.00,0.14,1116.28
+A0796,2025-04-06,North,Monitor stand,Online,12,59.00,0.20,566.40
+A0797,2025-01-07,East,Monitor stand,Online,20,59.00,0.12,1038.40
+A0798,2025-02-27,North,Keyboard,Online,21,79.00,0.29,1177.89
+A0799,2025-08-16,West,Notebook pack,Online,34,12.00,0.14,350.88
+A0800,2025-09-22,East,Headphones,Online,13,129.00,0.18,1375.14
+A0801,2025-07-26,North,Monitor stand,Online,7,59.00,0.18,338.66
+A0802,2025-01-18,South,Office chair,Online,7,189.00,0.18,1084.86
+A0803,2025-03-22,East,Headphones,Online,16,129.00,0.00,2064.00
+A0804,2025-02-06,East,Notebook pack,Online,6,12.00,0.11,64.08
+A0805,2025-11-11,West,Office chair,Online,22,189.00,0.26,3076.92
+A0806,2025-05-11,South,Headphones,Online,12,129.00,,1548.00
+A0807,2025-12-31,West,Keyboard,Online,33,79.00,0.17,2163.81
+A0808,2025-09-14,West,Office chair,Online,17,189.00,0.16,2698.92
+A0809,2025-05-08,South,Monitor stand,Online,14,59.00,0.20,660.80
+A0810,2025-08-31,South,Notebook pack,Online,16,12.00,0.28,138.24
+A0811,2025-02-06,East,Monitor stand,Online,17,59.00,0.18,822.46
+A0812,2025-06-30,South,Office chair,Online,18,189.00,0.02,3333.96
+A0813,2025-06-05,East,Monitor stand,Online,16,59.00,0.06,887.36
+A0814,2025-08-13,East,Office chair,Online,25,189.00,0.10,4252.50
+A0815,2025-07-29,East,Office chair,Online,20,189.00,0.16,3175.20
+A0816,2025-07-29,North,Notebook pack,Online,9,12.00,0.20,86.40
+A0817,2025-05-01,West,Headphones,Online,25,129.00,0.18,2644.50
+A0818,2025-05-29,South,Office chair,Online,17,189.00,0.19,2602.53
+A0819,2025-01-23,North,Keyboard,Online,18,79.00,0.14,1222.92
+A0820,2025-07-10,South,Office chair,Online,4,189.00,0.15,642.60
+A0821,2025-07-27,North,Notebook pack,Online,2,12.00,0.28,17.28
+A0822,2025-12-27,West,Headphones,Online,22,129.00,0.27,2071.74
+A0823,2025-03-01,North,Office chair,Online,1,189.00,0.20,151.20
+A0824,2025-11-20,East,Notebook pack,Retail,24,12.00,0.28,207.36
+A0825,2025-11-25,North,Office chair,Online,16,189.00,0.23,2328.48
+A0826,2025-04-13,South,Keyboard,Retail,15,79.00,0.06,1113.90
+A0827,2025-06-17,South,Keyboard,Online,3,79.00,0.02,232.26
+A0828,2025-09-29,East,Keyboard,Retail,14,79.00,0.16,929.04
+A0829,2025-11-04,East,Monitor stand,Online,31,59.00,0.15,1554.65
+A0830,2025-06-06,North,Office chair,Online,3,189.00,0.07,527.31
+A0831,2025-10-24,North,Office chair,Retail,8,189.00,0.14,1300.32
+A0832,2025-09-29,North,Notebook pack,Online,20,12.00,0.27,175.20
+A0833,2025-05-31,West,Desk lamp,Online,9,34.00,0.03,296.82
+A0834,2025-12-30,North,Monitor stand,Online,3,59.00,0.00,177.00
+A0835,2025-07-20,East,Desk lamp,Online,25,34.00,0.29,603.50
+A0836,2025-04-18,South,Office chair,Online,10,189.00,0.17,1568.70
+A0837,2025-05-19,North,Monitor stand,Online,8,59.00,0.06,443.68
+A0838,2025-09-17,South,Desk lamp,Online,11,34.00,0.30,261.80
+A0839,2025-10-08,South,Keyboard,Retail,9,79.00,0.27,519.03
+A0840,2025-01-22,East,Headphones,Retail,14,129.00,0.13,1571.22
+A0841,2025-01-05,South,Desk lamp,Retail,10,34.00,0.08,312.80
+A0842,2025-09-07,South,Notebook pack,Online,9,12.00,0.05,102.60
+A0843,2025-12-31,South,Office chair,Online,9,189.00,0.20,1360.80
+A0844,2025-08-06,South,Headphones,Online,4,129.00,0.03,500.52
+A0845,2025-09-23,North,Keyboard,Online,13,79.00,0.15,872.95
+A0846,2025-01-28,North,Monitor stand,Online,4,59.00,0.07,219.48
+A0847,2025-11-07,South,Desk lamp,Retail,18,34.00,0.03,593.64
+A0848,2025-12-29,North,Desk lamp,Online,25,34.00,0.17,705.50
+A0849,2025-07-11,West,Office chair,Online,8,189.00,0.06,1421.28
+A0850,2025-03-23,North,Keyboard,Online,13,79.00,0.29,729.17
+A0851,2025-02-15,West,Keyboard,Retail,7,79.00,0.11,492.17
+A0852,2025-02-23,North,Headphones,Online,13,129.00,0.08,1542.84
+A0853,2025-02-12,South,Notebook pack,Retail,4,12.00,0.08,44.16
+A0854,2025-02-09,South,Keyboard,Online,16,79.00,0.17,1049.12
+A0855,2025-08-03,East,Notebook pack,Online,11,12.00,0.18,108.24
+A0856,2025-07-13,East,Notebook pack,Retail,19,12.00,0.10,205.20
+A0857,2025-01-07,North,Monitor stand,Online,15,59.00,0.02,867.30
+A0858,2025-05-30,South,Headphones,Online,9,129.00,0.01,1149.39
+A0859,2025-05-12,North,Keyboard,Online,12,79.00,0.04,910.08
+A0860,2025-09-26,North,Keyboard,Online,17,79.00,0.18,1101.26
+A0861,2025-12-06,West,Notebook pack,Retail,30,12.00,0.29,255.60
+A0862,2025-10-24,West,Headphones,Retail,29,129.00,0.28,2693.52
+A0863,2025-06-28,East,Headphones,Online,27,129.00,0.19,2821.23
+A0864,2025-10-21,South,Headphones,Online,2,129.00,0.11,229.62
+A0865,2025-10-18,North,Desk lamp,Online,26,34.00,0.23,680.68
+A0866,2025-03-10,East,Monitor stand,Online,22,59.00,0.12,1142.24
+A0867,2025-10-10,South,Notebook pack,Retail,6,12.00,0.16,60.48
+A0868,2025-07-10,South,Notebook pack,Online,11,12.00,0.11,117.48
+A0869,2025-03-05,South,Headphones,Online,14,129.00,0.17,1498.98
+A0870,2025-06-18,West,Office chair,Retail,17,189.00,0.24,2441.88
+A0871,2025-09-20,East,Headphones,Online,5,129.00,0.17,535.35
+A0872,2025-03-04,North,Notebook pack,Online,10,12.00,0.10,108.00
+A0873,2025-11-08,South,Desk lamp,Online,3,34.00,0.26,75.48
+A0874,2025-03-30,East,Office chair,Online,12,189.00,0.07,2109.24
+A0875,2025-05-21,North,Notebook pack,Online,15,12.00,0.28,129.60
+A0876,2025-04-20,North,Desk lamp,Online,6,34.00,0.11,181.56
+A0877,2025-06-07,North,Notebook pack,Online,4,12.00,0.22,37.44
+A0878,2025-08-03,South,Headphones,Online,8,129.00,0.28,743.04
+A0879,2025-12-30,West,Headphones,Online,18,129.00,0.09,2113.02
+A0880,2025-04-16,West,Headphones,Online,26,129.00,0.29,2381.34
+A0881,2025-12-01,West,Keyboard,Online,26,79.00,0.23,1581.58
+A0882,2025-10-07,East,Monitor stand,Online,10,59.00,0.10,531.00
+A0883,2025-01-25,East,Keyboard,Online,11,79.00,0.11,773.41
+A0884,2025-04-10,East,Monitor stand,Online,7,59.00,0.13,359.31
+A0885,2025-10-14,East,Keyboard,Online,23,79.00,0.12,1598.96
+A0886,2025-10-06,South,Keyboard,Online,5,79.00,0.27,288.35
+A0887,2025-10-10,South,Keyboard,Online,13,79.00,0.00,1027.00
+A0888,2025-07-03,East,Monitor stand,Online,20,59.00,0.27,861.40
+A0889,2025-02-19,North,Headphones,Online,2,129.00,0.05,245.10
+A0890,2025-05-06,East,Office chair,Online,13,189.00,0.13,2137.59
+A0891,2025-07-14,South,Office chair,Online,14,189.00,0.16,2222.64
+A0892,2025-10-08,South,Desk lamp,Retail,1,34.00,0.25,25.50
+A0893,2025-03-08,North,Office chair,Online,2,189.00,0.09,343.98
+A0894,2025-05-23,South,Desk lamp,Online,13,34.00,0.23,340.34
+A0895,2025-01-13,South,Notebook pack,Online,15,12.00,0.23,138.60
+A0896,2025-01-15,North,Office chair,Online,19,189.00,0.21,2836.89
+A0897,2025-03-02,East,Office chair,Online,15,189.00,0.16,2381.40
+A0898,2025-11-27,North,Headphones,Online,16,129.00,0.04,1981.44
+A0899,2025-04-20,North,Keyboard,Online,22,79.00,0.04,1668.48
+A0900,2025-12-19,South,Monitor stand,Online,25,59.00,0.25,1106.25
+A0901,2025-10-23,West,Notebook pack,Online,35,12.00,0.13,365.40
+A0902,2025-08-31,East,Headphones,Online,19,129.00,0.13,2132.37
+A0903,2025-08-30,North,Desk lamp,Online,16,34.00,0.04,522.24
+A0904,2025-09-20,South,Notebook pack,Online,15,12.00,0.03,174.60
+A0905,2025-01-15,North,Monitor stand,Online,5,59.00,0.14,253.70
+A0906,2025-06-14,South,Office chair,Retail,6,189.00,0.14,975.24
+A0907,2025-05-30,East,Notebook pack,Online,19,12.00,0.10,205.20
+A0908,2025-08-17,North,Headphones,Online,18,129.00,0.02,2275.56
+A0909,2025-01-13,West,Office chair,Retail,9,189.00,0.21,1343.79
+A0910,2025-07-01,North,Desk lamp,Online,6,34.00,0.23,157.08
+A0911,2025-01-31,North,Desk lamp,Online,16,34.00,0.16,456.96
+A0912,2025-06-15,North,Monitor stand,Online,12,59.00,0.12,623.04
+A0913,2025-01-23,East,Office chair,Retail,9,189.00,0.01,1683.99
+A0914,2025-03-03,South,Desk lamp,Online,4,34.00,0.12,119.68
+A0915,2025-08-22,West,Office chair,Retail,33,189.00,0.05,5925.15
+A0916,2025-04-25,North,Headphones,Retail,11,129.00,0.09,1291.29
+A0917,2025-10-01,South,Desk lamp,Online,9,34.00,0.29,217.26
+A0918,2025-09-21,North,Office chair,Online,27,189.00,0.17,4235.49
+A0919,2025-02-10,West,Keyboard,Online,22,79.00,0.20,1390.40
+A0920,2025-12-13,South,Monitor stand,Retail,9,59.00,0.08,488.52
+A0921,2025-05-30,North,Notebook pack,Online,2,12.00,,24.00
+A0922,2025-03-26,East,Headphones,Online,10,129.00,0.02,1264.20
+A0923,2025-06-06,West,Headphones,Online,5,129.00,0.14,554.70
+A0924,2025-07-16,West,Office chair,Online,3,189.00,0.12,498.96
+A0925,2025-05-12,South,Keyboard,Online,20,79.00,0.03,1532.60
+A0926,2025-03-29,South,Headphones,Online,18,129.00,0.00,2322.00
+A0927,2025-04-04,South,Headphones,Online,13,129.00,0.19,1358.37
+A0928,2025-11-07,South,Office chair,Online,1,189.00,0.05,179.55
+A0929,2025-06-16,South,Headphones,Retail,1,129.00,0.05,122.55
+A0930,2025-10-03,East,Desk lamp,Online,15,34.00,0.16,428.40
+A0931,2025-09-04,West,Office chair,Retail,21,189.00,0.18,3254.58
+A0932,2025-04-21,South,Monitor stand,Online,12,59.00,0.01,700.92
+A0933,2025-08-18,North,Headphones,Online,20,129.00,0.25,1935.00
+A0934,2025-07-29,North,Headphones,Online,17,129.00,0.20,1754.40
+A0935,2025-01-03,North,Desk lamp,Online,6,34.00,0.26,150.96
+A0936,2025-07-28,North,Headphones,Online,13,129.00,0.07,1559.61
+A0937,2025-01-05,South,Office chair,Online,5,189.00,0.12,831.60
+A0938,2025-11-14,North,Monitor stand,Online,19,59.00,0.27,818.33
+A0939,2025-01-28,West,Headphones,Online,24,129.00,0.15,2631.60
+A0940,2025-12-24,South,Desk lamp,Online,21,34.00,0.14,614.04
+A0941,2025-07-05,North,Headphones,Online,26,129.00,0.27,2448.42
+A0942,2025-08-31,South,Keyboard,Retail,15,79.00,0.27,865.05
+A0943,2025-05-23,North,Keyboard,Retail,3,79.00,0.07,220.41
+A0944,2025-04-14,West,Office chair,Retail,22,189.00,0.03,4033.26
+A0945,2025-10-27,South,Keyboard,Online,6,79.00,0.06,445.56
+A0946,2025-03-13,North,Keyboard,Online,22,79.00,0.18,1425.16
+A0947,2025-03-02,East,Monitor stand,Online,15,59.00,0.15,752.25
+A0948,2025-01-22,East,Headphones,Online,16,129.00,0.06,1940.16
+A0949,2025-02-04,North,Notebook pack,Online,12,12.00,0.26,106.56
+A0950,2025-09-25,South,Office chair,Online,2,189.00,0.26,279.72
+A0951,2025-01-18,South,Monitor stand,Online,16,59.00,0.02,925.12
+A0952,2025-07-04,West,Keyboard,Online,3,79.00,0.03,229.89
+A0953,2025-04-14,North,Desk lamp,Online,13,34.00,0.00,442.00
+A0954,2025-03-06,South,Notebook pack,Retail,1,12.00,0.19,9.72
+A0955,2025-07-13,West,Headphones,Online,32,129.00,0.09,3756.48
+A0956,2025-06-18,North,Monitor stand,Retail,23,59.00,,1357.00
+A0957,2025-11-23,West,Headphones,Retail,35,129.00,0.24,3431.40
+A0958,2025-05-11,West,Keyboard,Retail,17,79.00,0.06,1262.42
+A0959,2025-01-31,West,Monitor stand,Online,1,59.00,0.08,54.28
+A0960,2025-01-08,East,Desk lamp,Online,6,34.00,0.17,169.32
+A0961,2025-04-29,South,Keyboard,Online,3,79.00,0.19,191.97
+A0962,2025-02-20,North,Desk lamp,Online,6,34.00,0.14,175.44
+A0963,2025-09-23,West,Headphones,Online,21,129.00,0.07,2519.37
+A0964,2025-08-24,East,Keyboard,Online,25,79.00,0.13,1718.25
+A0965,2025-07-11,East,Notebook pack,Online,1,12.00,,12.00
+A0966,2025-07-05,East,Keyboard,Online,10,79.00,0.23,608.30
+A0967,2025-11-11,East,Monitor stand,Retail,20,59.00,0.20,944.00
+A0968,2025-11-19,North,Notebook pack,Online,10,12.00,0.03,116.40
+A0969,2025-01-26,North,Office chair,Online,1,189.00,0.02,185.22
+A0970,2025-07-23,West,Keyboard,Online,6,79.00,0.11,421.86
+A0971,2025-05-22,South,Monitor stand,Online,9,59.00,0.01,525.69
+A0972,2025-05-06,West,Keyboard,Online,17,79.00,0.12,1181.84
+A0973,2025-08-21,West,Notebook pack,Online,30,12.00,0.28,259.20
+A0974,2025-02-02,South,Notebook pack,Online,16,12.00,0.25,144.00
+A0975,2025-09-05,West,Keyboard,Online,16,79.00,0.03,1226.08
+A0976,2025-03-01,East,Keyboard,Online,3,79.00,0.15,201.45
+A0977,2025-02-03,West,Desk lamp,Online,21,34.00,0.22,556.92
+A0978,2025-05-28,West,Office chair,Retail,26,189.00,0.03,4766.58
+A0979,2025-01-30,South,Notebook pack,Online,16,12.00,0.07,178.56
+A0980,2025-12-01,North,Desk lamp,Online,20,34.00,0.12,598.40
+A0981,2025-01-28,East,Desk lamp,Online,8,34.00,0.07,252.96
+A0982,2025-06-28,East,Notebook pack,Retail,1,12.00,0.27,8.76
+A0983,2025-03-25,West,Office chair,Online,17,189.00,0.03,3116.61
+A0984,2025-12-05,West,Desk lamp,Online,29,34.00,0.27,719.78
+A0985,2025-02-09,East,Headphones,Retail,22,129.00,0.15,2412.30
+A0986,2025-06-26,North,Keyboard,Online,8,79.00,0.01,625.68
+A0987,2025-04-17,West,Notebook pack,Online,11,12.00,0.28,95.04
+A0988,2025-01-18,South,Keyboard,Online,15,79.00,0.11,1054.65
+A0989,2025-04-25,North,Desk lamp,Online,2,34.00,0.22,53.04
+A0990,2025-11-23,South,Keyboard,Online,23,79.00,,1817.00
+A0991,2025-06-13,North,Desk lamp,Retail,4,34.00,,136.00
+A0992,2025-11-01,West,Monitor stand,Retail,32,59.00,0.14,1623.68
+A0993,2025-12-22,North,Monitor stand,Online,18,59.00,0.16,892.08
+A0994,2025-08-11,West,Monitor stand,Online,25,59.00,0.30,1032.50
+A0995,2025-10-24,North,Headphones,Online,27,129.00,0.14,2995.38
+A0996,2025-08-11,West,Office chair,Online,15,189.00,0.04,2721.60
+A0997,2025-03-03,West,Monitor stand,Online,16,59.00,0.29,670.24
+A0998,2025-11-01,South,Keyboard,Online,17,79.00,0.13,1168.41
+A0999,2025-08-15,North,Desk lamp,Online,1,34.00,0.11,30.26
+A1000,2025-05-04,North,Notebook pack,Online,5,12.00,0.15,51.00

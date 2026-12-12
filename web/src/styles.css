@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/* Light theme is the default; dark follows the OS unless the user picked one. */
+:root {
+  --paper: #f3f5f4;
+  --sheet: #ffffff;
+  --ink: #16223a;
+  --graphite: #5a6473;
+  --rule: #dde2e0;
+  --tick: #0a7257;
+  --highlight: #d8f2e6;
+  --correction: #b4321f;
+  --correction-wash: #fbe9e5;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #0f141b;
+  --sheet: #161d27;
+  --ink: #e4e9f1;
+  --graphite: #9aa5b5;
+  --rule: #263041;
+  --tick: #45c99b;
+  --highlight: #1c3b31;
+  --correction: #ff8b73;
+  --correction-wash: #3a1f1b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-tick: var(--tick);
+  --color-highlight: var(--highlight);
+  --color-correction: var(--correction);
+  --color-correction-wash: var(--correction-wash);
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --breakpoint-wide: 1100px;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 0.9375rem;
+  }
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+textarea {
+  caret-color: var(--tick);
+}
+
+* {
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+}
+
+/* Figures line up in tables and stay steady while counting up. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tick);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* A verified figure: highlighter swipe with a tick-green rule beneath. */
+.figure-verified {
+  background: linear-gradient(transparent 12%, var(--highlight) 12%, var(--highlight) 92%, transparent 92%);
+  box-shadow: inset 0 -2px 0 var(--tick);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  cursor: help;
+}
+
+.figure-flagged {
+  text-decoration: underline wavy var(--correction);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.figure-active {
+  box-shadow: inset 0 -2px 0 var(--tick), 0 0 0 2px var(--tick);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Charts arrive as transparent PNGs drawn in light-theme ink. In dark mode,
+   invert them and turn the hue back, so text goes light and blues stay blue. */
+.chart-img {
+  background: #fff;
+}
+:root[data-theme='dark'] .chart-img {
+  background: transparent;
+  filter: invert(1) hue-rotate(180deg);
+}

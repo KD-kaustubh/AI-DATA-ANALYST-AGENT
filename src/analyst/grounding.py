@@ -15,6 +15,17 @@ from typing import Any, Iterable
 # Numbers as they appear in prose: 1234, 1,234.5, -12.75, 33.33%.
 _NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
+# Dates and periods such as 2025-03, 2025-03-14 or 2025-Q1 are labels, not
+# figures. Models often write them with a Unicode hyphen (U+2010..U+2013),
+# which would otherwise split them into stray numbers like "03".
+_DASH = "-\u2010\u2011\u2012\u2013/"
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+_DATE = re.compile(
+    rf"(?<!\d)\d{{4}}[{_DASH}](?:Q[1-4]|\d{{1,2}}(?:[{_DASH}]\d{{1,2}})?)(?!\d)"
+    rf"|\b{_MONTH}\s+\d{{4}}(?!\d)",
+    re.ASCII,
+)
+
 # Figures too common to be worth checking; they are usually ordinals or
 # counts of things said in the sentence rather than claims about the data.
 _IGNORED = frozenset({0.0, 1.0, 2.0})
@@ -38,7 +49,7 @@ def check_grounding(text: str, results: Iterable[dict[str, Any]]) -> GroundingRe
 
     checked: list[str] = []
     unsupported: list[str] = []
-    for written in _NUMBER.findall(text or ""):
+    for written in _NUMBER.findall(_mask_dates(text or "")):
         claim = _as_number(written)
         if claim is None or claim in _IGNORED:
             continue
@@ -49,6 +60,30 @@ def check_grounding(text: str, results: Iterable[dict[str, Any]]) -> GroundingRe
     return GroundingReport(
         is_grounded=not unsupported, checked=checked, unsupported=unsupported
     )
+
+
+def figure_sources(
+    figures: Iterable[str], steps: Iterable[tuple[int, dict[str, Any]]]
+) -> dict[str, list[int]]:
+    """Map each figure, as written, to the numbers of the steps holding it.
+
+    Figures no step holds are left out; the grounding check reports those.
+    """
+    known = [(number, _collect_numbers(result)) for number, result in steps]
+    sources: dict[str, list[int]] = {}
+    for written in figures:
+        claim = _as_number(written)
+        if claim is None:
+            continue
+        found = [n for n, numbers in known if _supported(claim, written, numbers)]
+        if found:
+            sources[written] = found
+    return sources
+
+
+def _mask_dates(text: str) -> str:
+    """Blank out date labels, keeping every other character in place."""
+    return _DATE.sub(lambda match: " " * len(match.group()), text)
 
 
 def _supported(claim: float, written: str, known: set[float]) -> bool:

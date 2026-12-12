@@ -15,7 +15,7 @@ raised.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 import pandas as pd
 
@@ -104,11 +104,14 @@ def answer_question(
     profile: DatasetProfile | None = None,
     max_steps: int = DEFAULT_MAX_STEPS,
     history: list[dict[str, Any]] | None = None,
+    on_step: Callable[[EvidenceStep], None] | None = None,
 ) -> Answer:
     """Answer `question` about `frame`, running up to `max_steps` tools.
 
     `profile` avoids re-profiling a dataset already profiled. `history` is
-    the bounded conversation context supplied by a Conversation.
+    the bounded conversation context supplied by a Conversation. `on_step`
+    is told about each step as soon as it is recorded, so a caller can show
+    progress before the answer is written.
     """
     if not question or not question.strip():
         raise InvalidOperationError("A question is required.")
@@ -126,7 +129,10 @@ def answer_question(
     for number in range(1, max_steps + 1):
         request = _next_action(question, context, steps, history, client, number)
         if request is None:
-            continue  # The reply was malformed; the model was told so.
+            # The reply was malformed; the model was told so.
+            if on_step:
+                on_step(steps[-1])
+            continue
 
         if request.action == CLARIFY:
             return Answer(
@@ -146,6 +152,8 @@ def answer_question(
             break
 
         steps.append(_run_step(frame, request, number))
+        if on_step:
+            on_step(steps[-1])
     else:
         return Answer(
             question=question, text=INCOMPLETE_MESSAGE, kind=INCOMPLETE, steps=steps

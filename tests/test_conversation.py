@@ -251,3 +251,44 @@ def test_an_ungrounded_answer_is_flagged_not_hidden(analysis_frame: pd.DataFrame
 
     assert answer.grounding["is_grounded"] is False
     assert answer.grounding["unsupported"] == ["875"]
+
+
+def test_conversation_passes_on_step_through(analysis_frame: pd.DataFrame):
+    conversation = start(analysis_frame, GROUP_CALL, done(), "North leads.")
+    seen = []
+
+    conversation.ask("Which region earns most?", on_step=seen.append)
+
+    assert [step.tool for step in seen] == ["group_aggregate"]
+
+
+def test_concurrent_questions_take_turns(analysis_frame: pd.DataFrame):
+    import threading
+    import time
+
+    class Slow(FakeLLM):
+        active = 0
+        overlapped = False
+
+        def generate(self, prompt, **options):
+            Slow.active += 1
+            Slow.overlapped |= Slow.active > 1
+            time.sleep(0.02)
+            Slow.active -= 1
+            return super().generate(prompt, **options)
+
+    session = Conversation(
+        analysis_frame,
+        Slow(GROUP_CALL, done(), "North leads.", GROUP_CALL, done(), "Still North."),
+    )
+    askers = [
+        threading.Thread(target=session.ask, args=(question,))
+        for question in ("Which region leads?", "And now?")
+    ]
+    for asker in askers:
+        asker.start()
+    for asker in askers:
+        asker.join()
+
+    assert not Slow.overlapped
+    assert len(session.turns) == 2

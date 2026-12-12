@@ -65,14 +65,29 @@ def test_sends_an_openai_compatible_request():
 
     request = seen[0]
     body = json.loads(request.content)
-    assert str(request.url) == "https://aipipe.org/openrouter/v1/chat/completions"
+    # OpenAI models go to AI Pipe's direct OpenAI route, named without the prefix.
+    assert str(request.url) == "https://aipipe.org/openai/v1/chat/completions"
     assert request.headers["authorization"] == f"Bearer {TOKEN}"
-    assert body["model"] == "openai/gpt-4.1-mini"
+    assert body["model"] == "gpt-4.1-mini"
     assert body["temperature"] == 0.0
     assert body["messages"] == [
         {"role": "system", "content": "Be careful."},
         {"role": "user", "content": "Question?"},
     ]
+
+
+def test_other_models_go_through_openrouter():
+    seen: list[httpx.Request] = []
+    config = LLMConfig(api_key=TOKEN, model="google/gemini-2.0-flash", provider="aipipe")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=completion("ok"))
+
+    AIPipeClient(config, transport=httpx.MockTransport(handler)).generate("Hi")
+
+    assert str(seen[0].url) == "https://aipipe.org/openrouter/v1/chat/completions"
+    assert json.loads(seen[0].content)["model"] == "google/gemini-2.0-flash"
 
 
 def test_asks_for_json_only_when_requested():

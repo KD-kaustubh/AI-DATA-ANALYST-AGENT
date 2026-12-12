@@ -176,11 +176,24 @@ def test_uploads_an_xlsx(client, tmp_path):
     assert response.json()["row_count"] == 2
 
 
-def test_the_upload_response_carries_no_rows(client):
-    body = json.dumps(upload(client).json())
+def test_the_dataset_profile_carries_no_rows(client):
+    dataset_id = uploaded_id(client)
+
+    body = json.dumps(client.get(f"/api/datasets/{dataset_id}").json())
 
     assert "110.0" not in body
     assert "rows" not in body
+    assert "preview" not in body
+
+
+def test_the_upload_response_previews_at_most_ten_rows(client):
+    lines = "\n".join(f"R{i},{i}.5" for i in range(25))
+    payload = f"region,revenue\n{lines}\n".encode()
+
+    body = upload(client, payload=payload).json()
+
+    assert len(body["preview"]) == 10
+    assert body["preview"][0] == {"region": "R0", "revenue": 0.5}
 
 
 def test_an_unsupported_extension_is_refused(client):
@@ -296,6 +309,34 @@ def test_asks_a_question_in_a_session(client):
     assert body["session_id"] == session_id
     assert body["result"]["rows"][0]["revenue_sum"] == 210.0
     assert body["grounding"]["is_grounded"] is True
+
+
+def test_answer_steps_carry_their_rows(client):
+    dataset_id = uploaded_id(client)
+    session_id = client.post(
+        "/api/sessions", json={"dataset_id": dataset_id}
+    ).json()["session_id"]
+
+    body = client.post(
+        f"/api/sessions/{session_id}/questions",
+        json={"question": "Which region earns most?"},
+    ).json()
+
+    assert body["steps"][0]["rows"] == body["result"]["rows"]
+
+
+def test_grounding_names_the_step_behind_each_figure(client):
+    dataset_id = uploaded_id(client)
+    session_id = client.post(
+        "/api/sessions", json={"dataset_id": dataset_id}
+    ).json()["session_id"]
+
+    body = client.post(
+        f"/api/sessions/{session_id}/questions",
+        json={"question": "Which region earns most?"},
+    ).json()
+
+    assert body["grounding"]["sources"] == {"210": [1]}
 
 
 def test_a_follow_up_uses_the_same_session():
@@ -624,6 +665,24 @@ def test_a_visualisation_request_returns_a_rendered_chart():
     # grounded in them.
     assert {row["region"] for row in body["result"]["rows"]} == {"North", "South"}
     assert body["grounding"]["is_grounded"] is True
+
+
+def test_a_returned_chart_has_a_transparent_background():
+    """So the web app can show it on a dark page without a white box."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    api, _ = build(CHART_CALL, done(), "North has the highest total revenue, 210.")
+    session_id = open_session(api)
+    body = api.post(
+        f"/api/sessions/{session_id}/questions",
+        json={"question": "Visualise revenue by region"},
+    ).json()
+
+    image = Image.open(io.BytesIO(base64.b64decode(body["chart"]["image_base64"])))
+    assert image.convert("RGBA").getpixel((0, 0))[3] == 0
 
 
 def test_one_off_analysis_can_return_a_chart_too():

@@ -11,10 +11,14 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from analyst.agent import Answer
+from analyst.agent import Answer, EvidenceStep
+from analyst.grounding import figure_sources
 from analyst.api.store import StoredDataset, StoredSession
 
 MAX_QUESTION_LENGTH = 1000
+
+# Rows of an upload echoed back to the uploader for a first look.
+PREVIEW_ROWS = 10
 
 
 class HealthResponse(BaseModel):
@@ -55,6 +59,15 @@ class DatasetSummary(BaseModel):
     created_at: datetime
 
 
+class UploadResponse(DatasetSummary):
+    """The summary plus a first look at the rows, for the uploader only.
+
+    Only the upload response carries rows; `GET /datasets/{id}` does not.
+    """
+
+    preview: list[dict[str, Any]] = Field(default_factory=list)
+
+
 class SessionRequest(BaseModel):
     """Open a conversation over a dataset."""
 
@@ -83,12 +96,13 @@ class AnalyzeRequest(QuestionRequest):
 
 
 class StepInfo(BaseModel):
-    """One tool call the agent made, without its rows."""
+    """One tool call the agent made, with the rows it returned."""
 
     number: int
     tool: str
     arguments: dict[str, Any] = Field(default_factory=dict)
     row_count: int | None = None
+    rows: list[dict[str, Any]] = Field(default_factory=list)
     error: str | None = None
 
 
@@ -98,6 +112,8 @@ class GroundingInfo(BaseModel):
     is_grounded: bool
     checked: list[str]
     unsupported: list[str]
+    # Each verified figure, as written, mapped to the steps whose rows hold it.
+    sources: dict[str, list[int]] = Field(default_factory=dict)
 
 
 class ChartInfo(BaseModel):
@@ -165,6 +181,19 @@ def session_response(session: StoredSession) -> SessionResponse:
     )
 
 
+def step_info(step: EvidenceStep) -> StepInfo:
+    """Describe one tool call for the client."""
+    result = step.result or {}
+    return StepInfo(
+        number=step.number,
+        tool=step.tool,
+        arguments=step.arguments,
+        row_count=result.get("row_count"),
+        rows=result.get("rows") or [],
+        error=step.error,
+    )
+
+
 def answer_response(
     answer: Answer,
     dataset_id: str,
@@ -173,9 +202,16 @@ def answer_response(
 ) -> AnswerResponse:
     """Flatten an agent Answer into the response shape.
 
-    Only the last verified result carries rows; the earlier steps are
-    reported by name, arguments and size.
+    Rows per step are already capped by the agent (MAX_EVIDENCE_ROWS).
     """
+    grounding = None
+    if answer.grounding:
+        sources = figure_sources(
+            answer.grounding["checked"],
+            [(step.number, step.result) for step in answer.steps if step.succeeded],
+        )
+        grounding = GroundingInfo(**answer.grounding, sources=sources)
+
     return AnswerResponse(
         question=answer.question,
         answer=answer.text,
@@ -183,19 +219,8 @@ def answer_response(
         dataset_id=dataset_id,
         session_id=session_id,
         tools_used=[step.tool for step in answer.steps if step.succeeded],
-        steps=[
-            StepInfo(
-                number=step.number,
-                tool=step.tool,
-                arguments=step.arguments,
-                row_count=(step.result or {}).get("row_count"),
-                error=step.error,
-            )
-            for step in answer.steps
-        ],
+        steps=[step_info(step) for step in answer.steps],
         result=answer.evidence,
-        grounding=(
-            GroundingInfo(**answer.grounding) if answer.grounding else None
-        ),
+        grounding=grounding,
         chart=chart,
     )

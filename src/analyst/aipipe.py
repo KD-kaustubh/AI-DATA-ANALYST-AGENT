@@ -20,6 +20,10 @@ from analyst.llm import AIPIPE, LLMConfig, load_config
 TEMPERATURE = 0.0
 
 DEFAULT_BASE_URL = "https://aipipe.org/openrouter/v1"
+# OpenAI models skip OpenRouter: AI Pipe's own OpenAI route keeps working
+# when its shared OpenRouter balance runs dry (402 "Insufficient credits").
+OPENAI_BASE_URL = "https://aipipe.org/openai/v1"
+OPENAI_PREFIX = "openai/"
 
 # An agent step is one short completion; anything slower than this is a
 # stuck request, not a thoughtful model.
@@ -33,13 +37,18 @@ class AIPipeClient:
         self,
         config: LLMConfig | None = None,
         *,
-        base_url: str = DEFAULT_BASE_URL,
+        base_url: str | None = None,
         transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.config = config or load_config(provider=AIPIPE)
         if not self.config.api_key:
             raise LLMConfigurationError("AIPIPE_TOKEN is not set.")
-        self._url = f"{base_url.rstrip('/')}/chat/completions"
+        model = self.config.model
+        if base_url is None and model.startswith(OPENAI_PREFIX):
+            base_url = OPENAI_BASE_URL
+            model = model.removeprefix(OPENAI_PREFIX)
+        self._model = model
+        self._url = f"{(base_url or DEFAULT_BASE_URL).rstrip('/')}/chat/completions"
         # `transport` lets tests answer requests without a network.
         self._http = httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport)
 
@@ -53,7 +62,7 @@ class AIPipeClient:
         messages.append({"role": "user", "content": prompt})
 
         body: dict[str, Any] = {
-            "model": self.config.model,
+            "model": self._model,
             "messages": messages,
             "temperature": TEMPERATURE,
         }

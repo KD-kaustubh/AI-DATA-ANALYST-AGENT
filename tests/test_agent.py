@@ -353,3 +353,33 @@ def test_the_answer_serialises(analysis_frame: pd.DataFrame):
     restored = json.loads(json.dumps(answer.to_dict()))
     assert restored["tool"] == "group_aggregate"
     assert restored["steps"][0]["number"] == 1
+
+
+# --------------------------------------------------------------------------
+# progress reporting
+# --------------------------------------------------------------------------
+
+
+def test_on_step_reports_each_step_in_order(analysis_frame: pd.DataFrame):
+    model = FakeLLM(
+        GROUP_CALL, tool_call("value_counts", column="region"), done(), "North leads."
+    )
+    seen = []
+
+    answer = answer_question(
+        analysis_frame, "Which region earns most?", model, on_step=seen.append
+    )
+
+    assert [step.number for step in seen] == [1, 2]
+    assert seen == answer.steps
+
+
+def test_on_step_sees_unreadable_replies(analysis_frame: pd.DataFrame):
+    model = FakeLLM("I think it is probably North.", GROUP_CALL, done(), "North leads.")
+    seen = []
+
+    answer_question(
+        analysis_frame, "Which region earns most?", model, on_step=seen.append
+    )
+
+    assert [step.tool for step in seen] == ["(unreadable reply)", "group_aggregate"]

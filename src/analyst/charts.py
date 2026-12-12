@@ -15,6 +15,7 @@ from typing import Any, Sequence
 import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter
 
 from analyst.analysis import (
     AGGREGATIONS,
@@ -39,6 +40,13 @@ MAX_CHART_POINTS = 500
 ChartData = pd.DataFrame | AnalysisResult
 
 
+
+# The web UI's palette (web/src/styles.css), so charts sit in the page.
+MARK_COLOR = "#3B5B8C"
+INK_COLOR = "#16223A"
+TEXT_COLOR = "#5A6473"
+RULE_COLOR = "#DDE2E0"
+
 def bar_chart(
     data: ChartData,
     x: str,
@@ -53,7 +61,7 @@ def bar_chart(
     require_numeric(frame, [y])
 
     figure, axes = _new_figure(figsize)
-    axes.bar(frame[x].astype(str), frame[y], color="#4C78A8")
+    axes.bar(frame[x].astype(str), frame[y], color=MARK_COLOR)
     _label(axes, title or f"{y} by {x}", x, y)
     _rotate_labels(axes, frame[x].astype(str))
     return figure
@@ -73,7 +81,7 @@ def line_chart(
     require_numeric(frame, [y])
 
     figure, axes = _new_figure(figsize)
-    axes.plot(frame[x].astype(str), frame[y], marker="o", color="#4C78A8")
+    axes.plot(frame[x].astype(str), frame[y], marker="o", color=MARK_COLOR)
     _label(axes, title or f"{y} over {x}", x, y)
     _rotate_labels(axes, frame[x].astype(str))
     return figure
@@ -99,7 +107,7 @@ def histogram(
         raise InvalidOperationError(f"Column '{column}' has no values to plot.")
 
     figure, axes = _new_figure(figsize)
-    axes.hist(values, bins=bins, color="#4C78A8", edgecolor="white")
+    axes.hist(values, bins=bins, color=MARK_COLOR, edgecolor="white")
     _label(axes, title or f"Distribution of {column}", column, "Frequency")
     return figure
 
@@ -118,7 +126,7 @@ def scatter_plot(
     require_numeric(frame, [x, y])
 
     figure, axes = _new_figure(figsize)
-    axes.scatter(frame[x], frame[y], color="#4C78A8")
+    axes.scatter(frame[x], frame[y], color=MARK_COLOR)
     _label(axes, title or f"{y} vs {x}", x, y)
     return figure
 
@@ -295,10 +303,16 @@ def render_chart(frame: pd.DataFrame, spec: dict[str, Any]) -> Figure:
     raise InvalidOperationError(f"Unknown chart type '{chart_type}'.")
 
 
-def figure_to_png_bytes(figure: Figure, *, dpi: int = 100) -> bytes:
-    """Render a Figure to PNG bytes, for an API response or a UI."""
+def figure_to_png_bytes(
+    figure: Figure, *, dpi: int = 100, transparent: bool = False
+) -> bytes:
+    """Render a Figure to PNG bytes, for an API response or a UI.
+
+    `transparent` drops the white background, so a page can show the chart
+    on its own colour (the web app inverts it for its dark theme).
+    """
     buffer = io.BytesIO()
-    figure.savefig(buffer, format="png", dpi=dpi)
+    figure.savefig(buffer, format="png", dpi=dpi, transparent=transparent)
     return buffer.getvalue()
 
 
@@ -317,8 +331,22 @@ def _as_frame(data: Any) -> pd.DataFrame:
 
 
 def _new_figure(figsize: tuple[float, float]) -> tuple[Figure, Any]:
+    """A figure in the web UI's palette: quiet axes, faint grid, one mark colour."""
     figure = Figure(figsize=figsize, layout="constrained")
-    return figure, figure.add_subplot()
+    axes = figure.add_subplot()
+    for side in ("top", "right"):
+        axes.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        axes.spines[side].set_color(RULE_COLOR)
+    axes.tick_params(colors=TEXT_COLOR, labelsize=9)
+    axes.title.set_color(INK_COLOR)
+    axes.xaxis.label.set_color(TEXT_COLOR)
+    axes.yaxis.label.set_color(TEXT_COLOR)
+    axes.grid(axis="y", color=RULE_COLOR, linewidth=0.8)
+    axes.set_axisbelow(True)
+    # 325,564 rather than 325564 (or 3.2e5) on value axes.
+    axes.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.10g}"))
+    return figure, axes
 
 
 def _label(axes: Any, title: str, x_label: str, y_label: str) -> None:

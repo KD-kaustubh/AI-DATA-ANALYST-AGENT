@@ -11,12 +11,13 @@ included, and only the newest of those keeps its result rows.
 
 from __future__ import annotations
 
+import threading
 from dataclasses import asdict, dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 import pandas as pd
 
-from analyst.agent import DEFAULT_MAX_STEPS, Answer, answer_question
+from analyst.agent import DEFAULT_MAX_STEPS, Answer, EvidenceStep, answer_question
 from analyst.errors import InvalidOperationError
 from analyst.llm import LLMClient
 from analyst.profiling import DatasetProfile, profile_dataset
@@ -66,9 +67,22 @@ class Conversation:
         self.max_steps = max_steps
         self.history_turns = history_turns
         self.turns: list[Turn] = []
+        # One question at a time, so each one sees the turns before it.
+        self._asking = threading.Lock()
 
-    def ask(self, question: str) -> Answer:
+    def ask(
+        self,
+        question: str,
+        *,
+        on_step: Callable[[EvidenceStep], None] | None = None,
+    ) -> Answer:
         """Answer a question, using and then extending the conversation."""
+        with self._asking:
+            return self._ask(question, on_step)
+
+    def _ask(
+        self, question: str, on_step: Callable[[EvidenceStep], None] | None
+    ) -> Answer:
         answer = answer_question(
             self.frame,
             question,
@@ -76,6 +90,7 @@ class Conversation:
             profile=self.profile,
             max_steps=self.max_steps,
             history=self.history(),
+            on_step=on_step,
         )
         self.turns.append(
             Turn(

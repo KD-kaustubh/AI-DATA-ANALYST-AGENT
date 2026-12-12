@@ -7,10 +7,12 @@ happens here.
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import logging
 import os
 import tempfile
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator, Callable
@@ -19,10 +21,11 @@ import pandas as pd
 
 from fastapi import APIRouter, Depends, FastAPI, File, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from pydantic import BaseModel
 
 from analyst import __version__
-from analyst.agent import Answer, answer_question
+from analyst.agent import Answer, EvidenceStep, answer_question
 from analyst.api.schemas import (
     AnalyzeRequest,
     AnswerResponse,
@@ -30,15 +33,19 @@ from analyst.api.schemas import (
     DatasetSummary,
     ErrorResponse,
     HealthResponse,
+    PREVIEW_ROWS,
     QuestionRequest,
     SessionRequest,
     SessionResponse,
+    UploadResponse,
     answer_response,
     dataset_summary,
     session_response,
+    step_info,
 )
-from analyst.api.store import Store, UnknownResource
+from analyst.api.store import Store, StoredSession, UnknownResource
 from analyst.charts import figure_to_png_bytes, render_chart
+from analyst.conversion import to_python
 from analyst.errors import (
     AnalysisError,
     DatasetError,
@@ -59,8 +66,13 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message
 # Uploads are held in memory while they are parsed, so keep them modest.
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
-# Where a local Streamlit app runs. Override with CORS_ORIGINS.
-DEFAULT_ORIGINS = ("http://localhost:8501", "http://127.0.0.1:8501")
+# Where local frontends run (Streamlit, Vite dev). Override with CORS_ORIGINS.
+DEFAULT_ORIGINS = (
+    "http://localhost:8501",
+    "http://127.0.0.1:8501",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+)
 
 ClientFactory = Callable[[], LLMClient]
 ProviderInfo = Callable[[], "tuple[str | None, str | None]"]
@@ -177,20 +189,28 @@ def _build_router() -> APIRouter:
 
     @router.post(
         "/datasets",
-        response_model=DatasetSummary,
+        response_model=UploadResponse,
         status_code=status.HTTP_201_CREATED,
         tags=["datasets"],
     )
     async def upload_dataset(
         file: UploadFile = File(...), store: Store = Depends(get_store)
-    ) -> DatasetSummary:
-        """Accept a CSV or XLSX file, validate and profile it."""
+    ) -> UploadResponse:
+        """Accept a CSV or XLSX file, validate and profile it.
+
+        The uploader gets the first rows back as a preview; the profile
+        served later by `GET /datasets/{id}` never carries rows.
+        """
         payload = await file.read()
         suffix = _checked_suffix(file.filename)
         _check_size(payload)
 
         frame = _parse_upload(payload, suffix)
-        return dataset_summary(store.add_dataset(_safe_name(file.filename), frame))
+        stored = store.add_dataset(_safe_name(file.filename), frame)
+        return UploadResponse(
+            **dataset_summary(stored).model_dump(),
+            preview=to_python(frame.head(PREVIEW_ROWS).to_dict("records")),
+        )
 
     @router.get(
         "/datasets/{dataset_id}", response_model=DatasetSummary, tags=["datasets"]
@@ -266,6 +286,25 @@ def _build_router() -> APIRouter:
             chart=_answer_chart(answer, session.conversation.frame),
         )
 
+    @router.post("/sessions/{session_id}/questions/stream", tags=["sessions"])
+    def ask_session_stream(
+        session_id: str,
+        body: QuestionRequest,
+        store: Store = Depends(get_store),
+    ) -> StreamingResponse:
+        """Ask a question, reporting each tool call as server-sent events.
+
+        Events: `step` (StepInfo) per tool call, then one `answer`
+        (AnswerResponse) or one `error` (ErrorResponse).
+        """
+        # Looked up before streaming, so an unknown session is a plain 404.
+        session = store.session(session_id)
+        return StreamingResponse(
+            _stream_answer(session, body.question),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+
     @router.delete(
         "/sessions/{session_id}",
         status_code=status.HTTP_204_NO_CONTENT,
@@ -278,66 +317,145 @@ def _build_router() -> APIRouter:
     return router
 
 
+RATE_LIMITED_DETAIL = (
+    "The model provider is rate-limiting requests right now. "
+    "Please try again shortly."
+)
+
+
+def error_details(exc: Exception) -> tuple[str, str, int]:
+    """The (code, detail, HTTP status) the API reports for an exception.
+
+    Shared by the exception handlers and the streaming route, so a failure
+    is described the same way whichever route it happens on.
+    """
+    if isinstance(exc, UnknownResource):
+        return "not_found", str(exc), status.HTTP_404_NOT_FOUND
+    if isinstance(exc, DatasetError):
+        return "invalid_dataset", str(exc), status.HTTP_400_BAD_REQUEST
+    if isinstance(exc, (AnalysisError, ToolError)):
+        return "invalid_request", str(exc), status.HTTP_400_BAD_REQUEST
+    if isinstance(exc, LLMConfigurationError):
+        return (
+            "provider_unconfigured",
+            "The analyst is not configured with a model provider.",
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
+    if isinstance(exc, LLMError):
+        # Phase 3 already strips provider detail from these messages, so
+        # logging the message itself server-side is safe.
+        if getattr(exc, "status_code", None) == 429:
+            return "rate_limited", RATE_LIMITED_DETAIL, status.HTTP_429_TOO_MANY_REQUESTS
+        return "provider_error", str(exc), status.HTTP_502_BAD_GATEWAY
+    return (
+        "internal_error",
+        "The analyst failed to handle that request.",
+        status.HTTP_500_INTERNAL_SERVER_ERROR,
+    )
+
+
+def _log_failure(code: str, exc: Exception, where: str) -> None:
+    """Keep provider and unexpected failures in the server's own logs."""
+    if code == "rate_limited":
+        logger.warning("Provider rate-limited a request: %s", exc)
+    elif code == "provider_error":
+        logger.warning("Provider request failed: %s", exc)
+    elif code == "internal_error":
+        # Never let an unplanned exception reach the client as a traceback,
+        # but keep it in the server's own logs so it can be diagnosed.
+        logger.error("Unhandled error on %s", where, exc_info=exc)
+
+
 def _register_error_handlers(app: FastAPI) -> None:
     """Map analyst errors onto HTTP responses, once, for every route."""
 
-    def respond(code: str, detail: str, http_status: int) -> JSONResponse:
+    def handle(request: Request, exc: Exception) -> JSONResponse:
+        code, detail, http_status = error_details(exc)
+        _log_failure(code, exc, f"{request.method} {request.url.path}")
         return JSONResponse(
             status_code=http_status,
             content=ErrorResponse(detail=detail, code=code).model_dump(),
         )
 
-    @app.exception_handler(UnknownResource)
-    def _unknown(request: Request, exc: UnknownResource) -> JSONResponse:
-        return respond("not_found", str(exc), status.HTTP_404_NOT_FOUND)
+    for handled in (
+        UnknownResource,
+        DatasetError,
+        AnalysisError,
+        ToolError,
+        LLMError,
+        Exception,
+    ):
+        app.add_exception_handler(handled, handle)
 
-    @app.exception_handler(DatasetError)
-    def _dataset(request: Request, exc: DatasetError) -> JSONResponse:
-        return respond("invalid_dataset", str(exc), status.HTTP_400_BAD_REQUEST)
 
-    @app.exception_handler(AnalysisError)
-    def _analysis(request: Request, exc: AnalysisError) -> JSONResponse:
-        return respond("invalid_request", str(exc), status.HTTP_400_BAD_REQUEST)
+def _event(name: str, payload: BaseModel) -> str:
+    return f"event: {name}\ndata: {payload.model_dump_json()}\n\n"
 
-    @app.exception_handler(ToolError)
-    def _tool(request: Request, exc: ToolError) -> JSONResponse:
-        return respond("invalid_request", str(exc), status.HTTP_400_BAD_REQUEST)
 
-    @app.exception_handler(LLMConfigurationError)
-    def _configuration(request: Request, exc: LLMConfigurationError) -> JSONResponse:
-        return respond(
-            "provider_unconfigured",
-            "The analyst is not configured with a model provider.",
-            status.HTTP_503_SERVICE_UNAVAILABLE,
-        )
+async def _stream_answer(
+    session: StoredSession, question: str
+) -> AsyncIterator[str]:
+    """Run the agent in a worker thread and relay its progress as events.
 
-    @app.exception_handler(LLMError)
-    def _provider(request: Request, exc: LLMError) -> JSONResponse:
-        # Phase 3 already strips provider detail from these messages, so
-        # logging the message itself server-side is safe.
-        if getattr(exc, "status_code", None) == 429:
-            logger.warning("Provider rate-limited a request: %s", exc)
-            return respond(
-                "rate_limited",
-                "The model provider is rate-limiting requests right now. "
-                "Please try again shortly.",
-                status.HTTP_429_TOO_MANY_REQUESTS,
+    The agent loop is synchronous, so it runs beside the response and hands
+    each step to the event loop as soon as it is recorded. Waiting happens
+    on the loop, so an open stream holds no thread from the pool that the
+    sync routes run on.
+    """
+    loop = asyncio.get_running_loop()
+    updates: asyncio.Queue[tuple[str, Any]] = asyncio.Queue()
+    # Set when the client goes away, so the agent stops spending model calls
+    # and does not record a turn nobody saw.
+    stopped = threading.Event()
+
+    def put(kind: str, item: Any) -> None:
+        if stopped.is_set():
+            return
+        try:
+            loop.call_soon_threadsafe(updates.put_nowait, (kind, item))
+        except RuntimeError:  # the loop closed after the client left
+            pass
+
+    def relay(step: EvidenceStep) -> None:
+        if stopped.is_set():
+            raise _StreamClosed
+        put("step", step)
+
+    def work() -> None:
+        try:
+            answer = session.conversation.ask(question, on_step=relay)
+            response = answer_response(
+                answer,
+                session.dataset_id,
+                session.session_id,
+                chart=_answer_chart(answer, session.conversation.frame),
             )
-        logger.warning("Provider request failed: %s", exc)
-        return respond("provider_error", str(exc), status.HTTP_502_BAD_GATEWAY)
+            put("answer", response)
+        except _StreamClosed:
+            return
+        except Exception as exc:  # reported to the client as an error event
+            put("error", exc)
 
-    @app.exception_handler(Exception)
-    def _unexpected(request: Request, exc: Exception) -> JSONResponse:
-        # Never let an unplanned exception reach the client as a traceback,
-        # but keep it in the server's own logs so it can be diagnosed.
-        logger.exception(
-            "Unhandled error on %s %s", request.method, request.url.path
-        )
-        return respond(
-            "internal_error",
-            "The analyst failed to handle that request.",
-            status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
+    threading.Thread(target=work, daemon=True).start()
+    try:
+        while True:
+            kind, item = await updates.get()
+            if kind == "step":
+                yield _event("step", step_info(item))
+            elif kind == "answer":
+                yield _event("answer", item)
+                return
+            else:
+                code, detail, _ = error_details(item)
+                _log_failure(code, item, "question stream")
+                yield _event("error", ErrorResponse(detail=detail, code=code))
+                return
+    finally:
+        stopped.set()
+
+
+class _StreamClosed(Exception):
+    """Raised inside the agent once its stream's client has gone away."""
 
 
 def _answer_chart(answer: Answer, frame: pd.DataFrame) -> ChartInfo | None:
@@ -351,7 +469,7 @@ def _answer_chart(answer: Answer, frame: pd.DataFrame) -> ChartInfo | None:
     if spec is None:
         return None
     try:
-        png = figure_to_png_bytes(render_chart(frame, spec))
+        png = figure_to_png_bytes(render_chart(frame, spec), transparent=True)
     except AnalysisError as exc:
         logger.warning("Could not render %s chart: %s", spec.get("type"), exc)
         return None
