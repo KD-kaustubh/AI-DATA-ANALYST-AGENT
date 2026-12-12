@@ -37,6 +37,73 @@ from repository."**
 
 ---
 
+## Addendum — 2026-12-12: React web app, streaming answers, AI Pipe routing
+
+Changes made after the 2026-09-29 addendum. Where anything below in this
+document contradicts this addendum, **this addendum wins**. Design and plan:
+`docs/superpowers/specs/2026-12-11-web-ui-design.md` and
+`docs/superpowers/plans/2026-12-11-web-ui.md`.
+
+- **New frontend: `web/`** (Vite, React 19, TypeScript, Tailwind v4,
+  lucide-react, motion). It sits beside the Streamlit UI, which is unchanged
+  and still deployed. It calls the API straight from the browser, so the
+  API's `CORS_ORIGINS` must list the web app's origin.
+  - Answers stream: each tool call appears live, then folds into "How I got
+    this". Every figure the grounding check verified is highlighted and
+    traced to the step that holds it; figures it could not find are flagged.
+    An answer with no calculation says its numbers were not checked.
+  - Free-tier cold start: a "Waking the analyst" screen polls `/api/health`.
+    If the server restarted and forgot a dataset (`not_found`), the app
+    uploads the file again once and retries the question.
+  - Landing page: upload, sample data (`web/public/sample-sales.csv`) and four
+    starter questions that load the sample and ask.
+  - Light and dark themes. Charts arrive as transparent PNGs and are inverted
+    with a hue shift in dark mode (`.chart-img` in `web/src/styles.css`).
+  - Each dataset keeps its own draft question, so a failed question goes back
+    to the box it was asked from.
+  - Build-time setting: `VITE_API_URL` (the API's URL).
+- **New API route: `POST /api/sessions/{id}/questions/stream`**
+  (server-sent events: `step` per tool call, then one `answer` or one
+  `error`). The agent runs in a worker thread. Its events reach the
+  response through an `asyncio.Queue`, so an open stream holds no thread from
+  the pool that the sync routes use. When the client disconnects, the agent
+  stops at its next step and records no turn. `error_details(exc)` is the
+  one mapping from exceptions to `(code, detail, status)` for both the plain
+  and streaming routes.
+- **Uploads return a preview** (`PREVIEW_ROWS` rows) and each column's
+  profile, so the web app needs no second request.
+- **Concurrent questions on one session take turns.** `Conversation.ask`
+  holds a lock, so each question sees the turns before it.
+- **Grounding** treats date labels as labels, not figures: `2025-03`,
+  `2025-Q1`, `Mar 2025`, `September 2025`, with any Unicode hyphen
+  (`grounding._mask_dates`; `web/src/lib/figures.ts` mirrors it).
+  `figure_sources` maps each checked number to the steps that contain it.
+- **AI Pipe routing.** Models named `openai/...` now go to AI Pipe's direct
+  OpenAI route (`https://aipipe.org/openai/v1`), named without the prefix.
+  Other models still use `https://aipipe.org/openrouter/v1`. Reason: on
+  2026-12-12 the OpenRouter route returned 402 "Insufficient credits" with
+  `limit_source: openrouter_credits`. That is AI Pipe's shared OpenRouter
+  balance, not the owner's budget, which showed about $0.02 used of a $2
+  limit on `https://aipipe.org/usage`. The direct OpenAI route answered
+  normally.
+- **Charts:** `figure_to_png_bytes(..., transparent=False)` gained the
+  `transparent` flag; the API passes `True`. The library default is
+  unchanged.
+- **Render:** `render.yaml` adds a static site `ai-data-analyst-web`
+  (`rootDir: web`, `npm ci && npm run build`, publish `dist`, SPA rewrite,
+  `VITE_API_URL` as `sync: false`). After creating it, add its URL to the
+  api service's `CORS_ORIGINS`.
+- **Tests:** 437 backend (pytest, warnings are errors), 40 frontend unit
+  (Vitest), 18 browser end-to-end (Playwright against a scripted fake API,
+  `npm run e2e`), plus one live run against the real API
+  (`LIVE_E2E=1 npm run e2e:live`). The live run passed on AI Pipe with
+  `openai/gpt-4.1-mini`.
+- **README media:** `web/scripts/screenshots.mjs` and
+  `web/scripts/demo-video.mjs` drive the running app and capture the
+  screenshots and the demo recording in `docs/media/`.
+
+---
+
 ## Addendum — 2026-09-29: AI Pipe provider, chart tool, prompt size
 
 Changes made after the rest of this document was written. Where a section

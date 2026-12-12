@@ -7,6 +7,16 @@ fixed set of pandas operations, runs the one that fits, and explains the
 verified result — with follow-up questions handled in a running
 conversation.
 
+![The web app answering a question about sales data: each figure in the answer is highlighted as verified and traced to the pandas step that produced it](docs/media/answer-light.png)
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="480" alt="Demo: a starter question streams its pandas steps live, the answer arrives with verified figures, then a follow-up draws a bar chart">
+</p>
+
+| Landing page | Dark theme | Phone |
+| --- | --- | --- |
+| <img src="docs/media/landing-light.png" alt="Landing page with an upload area, sample data button and four starter questions"> | <img src="docs/media/answer-dark.png" alt="The same answers in the dark theme, with a chart"> | <img src="docs/media/phone.png" width="200" alt="The app on a 375 pixel wide phone screen"> |
+
 **🔗 Live Demo:** **[ai-data-analyst-ui-tfvu.onrender.com](https://ai-data-analyst-ui-tfvu.onrender.com)**
 
 | Link | URL |
@@ -23,7 +33,8 @@ seconds to wake up.
 **Status:** deployed and verified end to end — dataset upload, profiling,
 natural-language analysis, follow-up questions, and grounded answers have
 all been exercised against the live app running on Groq
-(`openai/gpt-oss-120b`). 408 automated tests, 0 known failures.
+(`openai/gpt-oss-120b`). 437 backend tests, 40 frontend unit tests and 18
+browser end-to-end tests, 0 known failures.
 
 ## The problem this solves
 
@@ -58,48 +69,35 @@ answer that doesn't trace back to a verified result.
   is one environment variable, and AI Pipe gives access to many models
 - A safe, explicit tool registry: the model can only select from a fixed
   list, and no arbitrary Python execution is possible anywhere in the path
-- FastAPI backend, Streamlit frontend, both containerized with Docker and
-  deployed on Render as separate services
+- A React web app (`web/`) built around trust: tool calls stream in live,
+  then fold into "How I got this"; every verified figure is highlighted and
+  traced to the step that produced it; unverified figures are flagged
+- FastAPI backend, React and Streamlit frontends, containerized with Docker
+  and deployed on Render as separate services
 
 ## Architecture
 
-```
-                     Browser
-                        │
-                        ▼
-                 Streamlit UI  (app.py, :8501)
-                        │  HTTP (api_client.py)
-                        ▼
-                 FastAPI backend  (:8000)
-                        │
-                        ▼
-              Conversation / Agent loop  ──── bounded, max 5 tool calls
-                        │
-           ┌────────────┴────────────┐
-           ▼                         ▼
-      LLM provider              Tool dispatcher
-   (Gemini or Groq,                  │
-    one interface)          only registered tools,
-           │                 only declared arguments
-           ▼                         ▼
-   structured tool request ──> pandas analysis engine
-                                     │
-                                     ▼
-                            verified AnalysisResult
-                                     │
-                        ┌────────────┴────────────┐
-                        ▼                          ▼
-                 grounding check           LLM writes final answer
-                (flags unsupported          (from the verified result
-                 numbers, doesn't            only — never raw data)
-                 invent a "fix")
+```mermaid
+flowchart TD
+    Browser([Browser])
+    Browser --> Web["React web app<br/>web/, static site"]
+    Browser --> UI["Streamlit UI<br/>app.py"]
+    Web -- "HTTP + server-sent events" --> API
+    UI -- HTTP --> API
+    API["FastAPI backend<br/>analyst.api"] --> Agent["Conversation and agent loop<br/>max 5 tool calls per question"]
+    Agent <--> LLM["LLM provider<br/>AI Pipe, Gemini or Groq"]
+    Agent --> Tools["Tool dispatcher<br/>registered tools and declared arguments only"]
+    Tools --> Pandas["pandas analysis engine<br/>plus Matplotlib charts"]
+    Pandas --> Evidence["Verified results"]
+    Evidence --> Answer["Final answer<br/>written from the results only"]
+    Answer --> Grounding["Grounding check<br/>every number traced or flagged"]
+    Grounding --> API
 ```
 
-Every arrow from "LLM provider" back down is a **request for a named tool
-with typed arguments**, never code or a query string. The dispatcher looks
-the name up in a fixed registry and rejects anything else — there is no
-`eval`, no `exec`, no dynamic import driven by model output, anywhere in
-this path.
+The model only ever **requests a named tool with typed arguments**, never code
+or a query string. The dispatcher looks the name up in a fixed registry and
+rejects anything else. There is no `eval`, no `exec` and no dynamic import
+driven by model output anywhere in this path.
 
 **In production:** Streamlit + FastAPI are each deployed to Render as a
 separate Docker web service; the LLM provider is Groq
@@ -116,9 +114,10 @@ environment variable.
 | Tools | `analyst.tools` | the registry and the safe dispatcher |
 | Agent | `analyst.agent` | the bounded multi-step tool loop |
 | Grounding | `analyst.grounding` | checks the final answer's numbers against evidence |
-| Providers | `analyst.gemini`, `analyst.groq` | one `LLMClient` interface, two implementations |
+| Providers | `analyst.aipipe`, `analyst.gemini`, `analyst.groq` | one `LLMClient` interface, three implementations |
 | Session | `analyst.conversation` | in-memory follow-up context |
 | API | `analyst.api` | FastAPI over all of the above |
+| Web app | `web/` | React; streams each tool call, highlights verified figures |
 | UI | `app.py` | Streamlit; talks to the API over HTTP only |
 
 ## Tech stack
@@ -201,7 +200,10 @@ first one with a key, in the order **AI Pipe → Gemini → Groq**.
 - **AI Pipe** (`aipipe`) — an OpenAI-compatible proxy
   (`https://aipipe.org/openrouter/v1`) that reaches many models with one
   token. Pick the model with `AIPIPE_MODEL_NAME`, e.g. `openai/gpt-4.1-mini`
-  (default), `openai/gpt-4.1-nano`, `google/gemini-2.0-flash-001`. Note that
+  (default), `openai/gpt-4.1-nano`, `google/gemini-2.0-flash-001`. Models
+  named `openai/...` go through AI Pipe's direct OpenAI route
+  (`https://aipipe.org/openai/v1`), which keeps working when AI Pipe's shared
+  OpenRouter balance runs out; other models go through OpenRouter. Note that
   AI Pipe tokens carry a spending budget ($0.10/week by default, per AI
   Pipe's own docs), so cheaper models go further.
 
@@ -246,6 +248,21 @@ If a command still misbehaves, run it through the venv explicitly:
 ```
 
 Interactive API docs are at `http://127.0.0.1:8000/docs`.
+
+### Web app (React)
+
+The React frontend lives in `web/` and needs Node 22+. With the API running:
+
+```bash
+cd web
+npm install
+npm run dev                          # http://localhost:5173
+```
+
+It calls the API at `VITE_API_URL` (default `http://localhost:8000`). The
+API's default CORS origins already include `localhost:5173`. "Use sample
+sales data" loads `web/public/sample-sales.csv`, 1,000 synthetic orders
+regenerated deterministically by `npm run sample`.
 
 ## Run with Docker
 
@@ -317,6 +334,10 @@ To redeploy this repository to your own Render account, using the included
 4. Once the api service has deployed, copy its URL.
 5. Open the ui service → **Environment**, set `ANALYST_API_URL` to that
    URL, and redeploy.
+6. Open the web static site → **Environment**, set `VITE_API_URL` to the
+   same API URL, and redeploy. Then add the web site's URL to the api
+   service's `CORS_ORIGINS` and redeploy the api, since the browser calls
+   the API directly from that site.
 
 This is intentionally the simplest deployment that fits: no Kubernetes, no
 Terraform, no CI/CD pipeline, no reverse proxy, no database. Two
@@ -336,8 +357,9 @@ next request.
 | `GROQ_MODEL_NAME` | no | Groq model, default `llama-3.3-70b-versatile` |
 | `AIPIPE_TOKEN` | for AI Pipe | AI Pipe token (from `https://aipipe.org/login`) |
 | `AIPIPE_MODEL_NAME` | no | Model routed via AI Pipe, default `openai/gpt-4.1-mini` |
-| `CORS_ORIGINS` | no | comma-separated origins allowed to call the API |
-| `ANALYST_API_URL` | no | where the UI looks for the backend |
+| `CORS_ORIGINS` | for the web app | comma-separated origins allowed to call the API; must include the web app's URL when deployed |
+| `ANALYST_API_URL` | no | where the Streamlit UI looks for the backend |
+| `VITE_API_URL` | no | where the React web app looks for the backend (read at build time) |
 | `PORT` | no | overrides the container's listen port (set by most deploy platforms) |
 
 Keys are read from the environment or `.env`. `.env` is git-ignored, and no key
@@ -353,6 +375,7 @@ is ever logged, returned by the API, or included in an error message.
 | POST | `/api/sessions` | open a conversation over a dataset |
 | GET | `/api/sessions/{id}` | session state |
 | POST | `/api/sessions/{id}/questions` | ask, with follow-up context |
+| POST | `/api/sessions/{id}/questions/stream` | same, as server-sent events: a `step` per tool call, then `answer` or `error` |
 | DELETE | `/api/sessions/{id}` | end a session |
 | POST | `/api/analyze` | one-off question, no conversation |
 
@@ -367,8 +390,10 @@ curl -X POST http://127.0.0.1:8000/api/sessions/<sid>/questions \
      -d '{"question":"Which region earns the most?"}'
 ```
 
-Supported uploads are **CSV and XLSX**, up to **10 MB**. Responses carry the
-dataset profile and the verified result rows, never the whole DataFrame.
+Supported uploads are **CSV and XLSX**, up to **10 MB**. The upload response
+includes a 10-row preview for the uploader; `GET /api/datasets/{id}` returns
+the profile only, never rows. Answers carry each step's result rows (capped
+at 50) and, for every verified figure, the steps it was found in.
 
 **Datasets and sessions live in the API process memory and are lost when the
 server restarts.** There is no database and nothing is written to disk.
@@ -468,10 +493,20 @@ session.ask("Which one is highest?")     # read against the previous turn
 ## Testing
 
 ```bash
-pytest          # the whole suite; warnings are treated as errors
+pytest                      # backend; warnings are treated as errors
+cd web && npm test          # frontend unit tests (Vitest)
+cd web && npm run e2e       # browser end-to-end tests (Playwright, mocked API)
+LIVE_E2E=1 npm run e2e:live # one run against the real API and model
 ```
 
-**408 tests, all passing**, covering every module: dataset loading and
+The Playwright tests start their own dev server against a scripted fake
+API, so they need no key. They cover upload, live steps, verified and
+flagged figures, charts, follow-ups, rate limits, a dropped stream, server
+restart recovery, a failed question going back to its own dataset's box,
+theme persistence, a 375 px phone layout, keyboard-only use and reduced
+motion: 18 tests. The frontend also has 40 unit tests (Vitest).
+
+**437 backend tests, all passing**, covering every module: dataset loading and
 validation, profiling, the seven analysis operations, all six charts and the
 `create_chart` tool, all three providers (against stubbed SDKs — no network or API key needed), the tool
 registry and dispatcher, the agent loop, conversation/follow-up behavior,
