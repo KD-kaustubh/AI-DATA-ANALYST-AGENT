@@ -489,3 +489,10 @@ def test_column_and_operation_errors_share_a_base_class(analysis_frame: pd.DataF
         sort_rows(analysis_frame, "nope")
     with pytest.raises(AnalysisError):
         correlation(analysis_frame, ["units"])
+
+
+def test_group_aggregate_without_groups_totals_the_whole_table():
+    frame = pd.DataFrame({"region": ["N", "N", "S"], "units": [1, 2, 5], "revenue": [10.0, 20.0, 30.0]})
+    result = group_aggregate(frame, [], {"units": "sum", "revenue": ["sum", "mean"]})
+    assert result.rows == [{"units_sum": 8, "revenue_sum": 60.0, "revenue_mean": 20.0}]
+    assert result.row_count == 1 and result.parameters["group_by"] == []
