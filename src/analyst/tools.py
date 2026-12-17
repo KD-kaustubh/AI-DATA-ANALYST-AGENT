@@ -210,7 +210,7 @@ TOOLS: dict[str, ToolSpec] = {
                 ToolArgument(
                     name="group_by",
                     types=("string", "array"),
-                    description="Column name, or list of column names, to group by; an empty list totals the whole table.",
+                    description="Column name, or list of column names, to group by.",
                     required=True,
                 ),
                 ToolArgument(

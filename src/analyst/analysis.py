@@ -173,15 +173,15 @@ def group_aggregate(
     question needs one step: the other tools never see this result.
     """
     group_columns = _as_list(group_by)
+    if not group_columns:
+        raise InvalidOperationError("At least one grouping column is required.")
     require_columns(frame, group_columns)
     _check_limit(limit)
 
     spec = _aggregation_spec(frame, aggregations)
-    # No grouping column means one group: the whole table ("how many units in total?").
-    keys = group_columns or (lambda _: 0)
-    grouped = frame.groupby(keys, dropna=False, sort=True).agg(spec)
+    grouped = frame.groupby(group_columns, dropna=False, sort=True).agg(spec)
     grouped.columns = [f"{column}_{name}" for column, name in grouped.columns]
-    grouped = grouped.reset_index(drop=not group_columns)
+    grouped = grouped.reset_index()
     group_count = len(grouped)
 
     if sort_by is not None:
